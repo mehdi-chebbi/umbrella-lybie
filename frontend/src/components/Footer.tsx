@@ -6,63 +6,38 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-black text-white py-16">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid md:grid-cols-4 gap-10 mb-14">
-          <div className="md:col-span-2">
-            <p className="font-serif text-2xl mb-4">UMBRELLA Libye</p>
-            <p className="text-sm font-light leading-relaxed text-white/40 max-w-sm">
-              Programme de surveillance environnementale financé par le FEM et mis en œuvre par le PNUE.
-              Protéger les écosystèmes uniques de la Libye — du Sahara à la Méditerranée.
-            </p>
+    <footer className="bg-ink text-white py-10">
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-14">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
+          <div className="font-display font-bold text-[0.8125rem] tracking-[0.15em] uppercase">
+            UMBRELLA<span className="text-sand">Libye</span>
           </div>
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-4">
-              Navigation
-            </p>
-            <div className="space-y-2">
-              {[
-                { id: 'about', label: 'À Propos' },
-                { id: 'actualites', label: 'Actualités' },
-                { id: 'axes', label: 'Axes d\'Action' },
-                { id: 'contact', label: 'Contact' },
-              ].map((section) => (
-                <button
-                  key={section.id}
-                  onClick={() => scrollTo(`#${section.id}`)}
-                  className="block text-sm text-white/50 hover:text-white transition-colors"
-                >
-                  {section.label}
-                </button>
-              ))}
-            </div>
+          <div className="flex gap-8">
+            {[
+              { id: 'challenge', label: 'Contexte' },
+              { id: 'axes', label: 'Axes' },
+              { id: 'projet', label: 'Projet' },
+              { id: 'actualites', label: 'Actualités' },
+              { id: 'contact', label: 'Contact' },
+            ].map((section) => (
+              <button
+                key={section.id}
+                onClick={() => scrollTo(`#${section.id}`)}
+                className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-white/30 hover:text-sand transition-colors duration-300"
+              >
+                {section.label}
+              </button>
+            ))}
           </div>
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-4">
-              Contact
-            </p>
-            <div className="space-y-2">
-              <p className="text-sm text-white/50">contact@umbrella-libye.org</p>
-              <p className="text-sm text-white/50">Tripoli, Libye</p>
-            </div>
+          <div className="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-white/15">
+            2025 UMBRELLA Libye
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[11px] text-white/30">
-            &copy; 2024 UMBRELLA Libye. Tous droits réservés.
+        <div className="border-t border-white/[0.06] pt-6 text-center">
+          <p className="text-[0.6875rem] text-white/25">
+            Financé par le Fonds pour l'Environnement Mondial (FEM) — Mis en œuvre par le Programme des Nations Unies pour l'Environnement (PNUD)
           </p>
-          <div className="flex gap-6">
-            {['Mentions légales', 'Confidentialité', 'Colophon'].map((link) => (
-              <a
-                key={link}
-                href="#"
-                className="text-[11px] text-white/30 hover:text-white/60 transition-colors"
-              >
-                {link}
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </footer>
