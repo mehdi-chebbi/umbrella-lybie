@@ -156,3 +156,12 @@ input:focus, textarea:focus, select:focus {
   height: 1px;
   background: #C2956A;
 }
+
+/* ── Geoportail sidebar scrollbar ── */
+.geo-sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.geo-sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.geo-sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+.geo-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ── Leaflet zoom offset ── */
+.leaflet-top.leaflet-right { margin-top: 72px; }

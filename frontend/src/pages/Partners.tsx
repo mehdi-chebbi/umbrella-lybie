@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import {
-  DollarSign, Globe, Eye, Landmark, ArrowRight,
+  ArrowRight,
   Shield, Fish, TreePine, Waves, Leaf, MapPin, Cpu,
 } from 'lucide-react';
 
@@ -42,40 +42,40 @@ const categories: { key: Category; label: string }[] = [
 
 const mainPartners = [
   {
-    icon: DollarSign,
     name: 'FEM',
     fullName: "Fonds pour l'Environnement Mondial",
     role: 'Financement',
     description:
       "Le FEM est le mécanisme financier de la Convention. Il finance les projets de lutte contre la dégradation des terres dans les pays en développement.",
     category: 'principal' as Category,
+    logo: 'https://www.thegef.org/themes/custom/geftheme/logo.svg',
   },
   {
-    icon: Globe,
     name: 'PNUE',
     fullName: "Programme des Nations Unies pour l'Environnement",
     role: 'Mise en œuvre',
     description:
       "Le PNUE est l'agence d'exécution du projet, responsable de la coordination globale et du rapportage auprès des instances internationales.",
     category: 'principal' as Category,
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/d/d0/PNUMA_logo.png',
   },
   {
-    icon: Eye,
     name: 'OSS',
     fullName: 'Observatoire du Sahara et du Sahel',
     role: 'Appui technique',
     description:
       "L'OSS assure l'appui technique du projet, apportant son expertise régionale en matière de suivi de la désertification.",
     category: 'principal' as Category,
+    logo: 'https://www.oss-online.org/sites/default/files/logo-h.png',
   },
   {
-    icon: Landmark,
     name: 'Min. Environnement',
-    fullName: "Ministère de l'Environnement de Libye",
+    fullName: "Ministry of Environment",
     role: 'Partenaire national',
     description:
       "Le Ministère est le point focal national du projet, assurant la coordination inter-institutionnelle.",
     category: 'principal' as Category,
+    logo: 'https://environment.gov.ly/wp-content/uploads/2021/12/footer-logo.svg',
   },
 ];
 
@@ -260,71 +260,50 @@ export default function Partners() {
               </Reveal>
             )}
 
-            {/* First partner wide, rest in 3-col grid */}
+            {/* Featured partners — 2 col grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-              {/* Featured partner */}
-              <Reveal>
-                <div className="group p-8 md:p-10 bg-surface border border-wheat/50 rounded-2xl transition-all duration-500 hover:border-sand-light hover:shadow-[0_24px_48px_-12px_rgba(28,25,23,0.06)] h-full">
-                  <div className="flex items-start justify-between mb-8">
-                    <div className="w-16 h-16 rounded-xl bg-sand-glow border border-sand-light flex items-center justify-center group-hover:bg-sand/15 group-hover:border-sand transition-all duration-500">
-                      <DollarSign size={28} className="text-sand" strokeWidth={1.5} />
+              {[0, 1].map((idx) => (
+                <Reveal key={mainPartners[idx].name} delay={idx === 1 ? 'reveal-d1' : ''}>
+                  <div className="group p-8 md:p-10 bg-surface border border-wheat/50 rounded-2xl transition-all duration-500 hover:border-sand-light hover:shadow-[0_24px_48px_-12px_rgba(28,25,23,0.06)] h-full">
+                    <div className="flex items-start justify-between mb-8">
+                      <div className="w-32 h-32 rounded-xl bg-sand-glow border border-sand-light flex items-center justify-center p-2 group-hover:bg-sand/15 group-hover:border-sand transition-all duration-500">
+                        <img src={mainPartners[idx].logo} alt={mainPartners[idx].name} className="w-full h-full object-contain" />
+                      </div>
+                      <span className={`font-mono text-[0.5625rem] font-semibold uppercase tracking-[0.15em] px-3 py-1.5 rounded-full ${idx === 0 ? 'text-sand bg-sand-glow' : 'text-earth bg-earth/10'}`}>
+                        {mainPartners[idx].role}
+                      </span>
                     </div>
-                    <span className="font-mono text-[0.5625rem] font-semibold uppercase tracking-[0.15em] text-sand bg-sand-glow px-3 py-1.5 rounded-full">
-                      {mainPartners[0].role}
-                    </span>
+                    <h3 className={`font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] mb-2 group-hover:text-${idx === 0 ? 'sand' : 'earth'} transition-colors`}>
+                      {mainPartners[idx].name}
+                    </h3>
+                    <p className="font-mono text-[0.6875rem] text-steel/70 mb-4">{mainPartners[idx].fullName}</p>
+                    <p className="text-steel leading-[1.8]">{mainPartners[idx].description}</p>
                   </div>
-                  <h3 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] mb-2 group-hover:text-sand transition-colors">
-                    {mainPartners[0].name}
-                  </h3>
-                  <p className="font-mono text-[0.6875rem] text-steel/70 mb-4">{mainPartners[0].fullName}</p>
-                  <p className="text-steel leading-[1.8]">{mainPartners[0].description}</p>
-                </div>
-              </Reveal>
-
-              {/* Second partner */}
-              <Reveal delay="reveal-d1">
-                <div className="group p-8 md:p-10 bg-surface border border-wheat/50 rounded-2xl transition-all duration-500 hover:border-sand-light hover:shadow-[0_24px_48px_-12px_rgba(28,25,23,0.06)] h-full">
-                  <div className="flex items-start justify-between mb-8">
-                    <div className="w-16 h-16 rounded-xl bg-earth/10 border border-earth/20 flex items-center justify-center group-hover:bg-earth/15 group-hover:border-earth/30 transition-all duration-500">
-                      <Globe size={28} className="text-earth" strokeWidth={1.5} />
-                    </div>
-                    <span className="font-mono text-[0.5625rem] font-semibold uppercase tracking-[0.15em] text-earth bg-earth/10 px-3 py-1.5 rounded-full">
-                      {mainPartners[1].role}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] mb-2 group-hover:text-earth transition-colors">
-                    {mainPartners[1].name}
-                  </h3>
-                  <p className="font-mono text-[0.6875rem] text-steel/70 mb-4">{mainPartners[1].fullName}</p>
-                  <p className="text-steel leading-[1.8]">{mainPartners[1].description}</p>
-                </div>
-              </Reveal>
+                </Reveal>
+              ))}
             </div>
 
             {/* Remaining partners in smaller cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {mainPartners.slice(2).map((partner, i) => {
-                const Icon = partner.icon;
-                return (
-                  <Reveal key={partner.name} delay={`reveal-d${i + 2}`}>
-                    <div className="group p-8 bg-surface border border-wheat/50 rounded-2xl transition-all duration-500 hover:border-sand-light hover:shadow-[0_24px_48px_-12px_rgba(28,25,23,0.06)]">
-                      <div className="flex items-center gap-4 mb-6">
-                        <div className="w-12 h-12 rounded-xl bg-sand-glow border border-sand-light flex items-center justify-center group-hover:bg-sand/15 group-hover:border-sand transition-all duration-500">
-                          <Icon size={22} className="text-sand" strokeWidth={1.5} />
-                        </div>
-                        <div>
-                          <h3 className="font-display text-lg font-bold tracking-[-0.02em] group-hover:text-sand transition-colors">
-                            {partner.name}
-                          </h3>
-                          <p className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-steel/60">{partner.role}</p>
-                        </div>
+              {mainPartners.slice(2).map((partner, i) => (
+                <Reveal key={partner.name} delay={`reveal-d${i + 2}`}>
+                  <div className="group p-8 bg-surface border border-wheat/50 rounded-2xl transition-all duration-500 hover:border-sand-light hover:shadow-[0_24px_48px_-12px_rgba(28,25,23,0.06)]">
+                    <div className="flex items-center gap-4 mb-6">
+<div className="w-32 h-32 rounded-xl bg-sand-glow border border-sand-light flex items-center justify-center p-2 group-hover:bg-sand/15 group-hover:border-sand transition-all duration-500">
+                        <img src={partner.logo} alt={partner.name} className="w-full h-full object-contain" />
                       </div>
-                      <p className="font-mono text-[0.6875rem] text-steel/60 mb-3">{partner.fullName}</p>
-                      <p className="text-steel text-sm leading-[1.7]">{partner.description}</p>
+                      <div>
+                        <h3 className="font-display text-lg font-bold tracking-[-0.02em] group-hover:text-sand transition-colors">
+                          {partner.name}
+                        </h3>
+                        <p className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-steel/60">{partner.role}</p>
+                      </div>
                     </div>
-                  </Reveal>
-                );
-              })}
+                    <p className="font-mono text-[0.6875rem] text-steel/60 mb-3">{partner.fullName}</p>
+                    <p className="text-steel text-sm leading-[1.7]">{partner.description}</p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>

@@ -1,27 +1,32 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { Users, FileText, Clock, ArrowRight, Loader2 } from 'lucide-react';
+import { Users, FileText, Clock, ArrowRight, Loader2, Layers, Scissors } from 'lucide-react';
 import api from '@/services/api';
 
 export default function AdminDashboard() {
   const { user } = useAuth();
   const [userCount, setUserCount] = useState<number>(0);
+  const [layerCount, setLayerCount] = useState<number>(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchUsers = async () => {
+    const fetchData = async () => {
       try {
-        const response = await api.get('/users');
-        const usersData = response.data.users;
+        const [usersRes, layersRes] = await Promise.all([
+          api.get('/users'),
+          api.get('/layers').catch(() => ({ data: { layers: [] } })),
+        ]);
+        const usersData = usersRes.data.users;
         setUserCount(Array.isArray(usersData) ? usersData.length : 0);
+        setLayerCount(layersRes.data.layers?.length || 0);
       } catch {
         // Silently fail — will show 0
       } finally {
         setLoading(false);
       }
     };
-    fetchUsers();
+    fetchData();
   }, []);
 
   const stats = [
@@ -33,11 +38,18 @@ export default function AdminDashboard() {
       bg: 'bg-umbrella-accent-light',
     },
     {
-      label: 'Pages de contenu',
-      value: '4',
-      icon: FileText,
+      label: 'Couches géospatiales',
+      value: loading ? '...' : layerCount.toString(),
+      icon: Layers,
       color: 'text-umbrella-warm',
       bg: 'bg-umbrella-warm-light',
+    },
+    {
+      label: 'Pages de contenu',
+      value: '5',
+      icon: FileText,
+      color: 'text-purple-600',
+      bg: 'bg-purple-50',
     },
     {
       label: 'Dernière connexion',
@@ -65,7 +77,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
@@ -105,7 +117,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Quick Links */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <Link
           to="/admin/utilisateurs"
           className="flex items-center justify-between p-5 bg-white border border-umbrella-border rounded-lg hover:border-umbrella-accent/30 hover:shadow-md transition-all duration-300 group"
@@ -120,6 +132,26 @@ export default function AdminDashboard() {
             size={16}
             className="text-umbrella-text-light group-hover:text-umbrella-accent transition-colors duration-300"
           />
+        </Link>
+        <Link
+          to="/admin/couches"
+          className="flex items-center justify-between p-5 bg-white border border-umbrella-border rounded-lg hover:border-umbrella-accent/30 hover:shadow-md transition-all duration-300 group"
+        >
+          <div className="flex items-center space-x-3">
+            <Layers size={20} className="text-umbrella-accent" strokeWidth={1.5} />
+            <span className="text-sm font-medium text-umbrella-text">Gérer les couches</span>
+          </div>
+          <ArrowRight size={16} className="text-umbrella-text-light group-hover:text-umbrella-accent transition-colors duration-300" />
+        </Link>
+        <Link
+          to="/admin/decoupages"
+          className="flex items-center justify-between p-5 bg-white border border-umbrella-border rounded-lg hover:border-umbrella-accent/30 hover:shadow-md transition-all duration-300 group"
+        >
+          <div className="flex items-center space-x-3">
+            <Scissors size={20} className="text-umbrella-accent" strokeWidth={1.5} />
+            <span className="text-sm font-medium text-umbrella-text">Gérer les découpages</span>
+          </div>
+          <ArrowRight size={16} className="text-umbrella-text-light group-hover:text-umbrella-accent transition-colors duration-300" />
         </Link>
       </div>
     </div>
