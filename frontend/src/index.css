@@ -13,6 +13,16 @@
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+/* ── leaflet-side-by-side: hide the dark slider track ──
+   The plugin sets `background: rgba(0,0,0,0.25)` on the range input and
+   hides the track for Firefox/IE but not for Webkit. On a warm satellite
+   basemap this renders as a brownish horizontal line across the map when
+   dragging the divider. Force the track invisible in all browsers. */
+.leaflet-sbs-range { background: transparent !important; }
+.leaflet-sbs-range::-webkit-slider-runnable-track { background: transparent; height: 0; }
+.leaflet-sbs-range::-moz-range-track { background: transparent; opacity: 0; }
+.leaflet-sbs-range::-ms-track { background: transparent; opacity: 0; }
+
 /* ── Noise Overlay ── */
 body::after {
   content: '';

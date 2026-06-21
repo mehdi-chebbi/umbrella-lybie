@@ -676,8 +676,15 @@ router.get('/layer/:id/clips', async (req: Request, res: Response): Promise<void
       return;
     }
 
+    // Join with layers table to get the source geoserver_name so we can build
+    // the downloadUrl. Files live at /data/clipped-rasters/{source_layerName}/{outputFileId}.tif
+    // where source_layerName is the part after ':' in geoserver_name.
     const result = await query(
-      'SELECT country_file, clipped_layer_name FROM clipped_layers_cache WHERE layer_id = $1 ORDER BY country_file ASC',
+      `SELECT c.country_file, c.clipped_layer_name, l.geoserver_name
+       FROM clipped_layers_cache c
+       JOIN layers l ON l.id = c.layer_id
+       WHERE c.layer_id = $1
+       ORDER BY c.country_file ASC`,
       [layerId]
     );
 
@@ -687,10 +694,20 @@ router.get('/layer/:id/clips', async (req: Request, res: Response): Promise<void
       const country = r.country_file.replace('.geojson', '');
       const geojsonPath = path.join(geojsonDir, r.country_file);
       const bbox = computeGeojsonBbox(geojsonPath);
+      // Build downloadUrl for the clipped .tif file.
+      // Path pattern: /files/{source_layerName}/{outputFileId}.tif
+      const sourceLayerName = r.geoserver_name.includes(':')
+        ? r.geoserver_name.split(':')[1]
+        : r.geoserver_name;
+      const outputFileId = r.clipped_layer_name.includes(':')
+        ? r.clipped_layer_name.split(':')[1]
+        : r.clipped_layer_name;
+      const downloadUrl = `/files/${sourceLayerName}/${outputFileId}.tif`;
       return {
         country,
         clippedLayerName: r.clipped_layer_name,
         bbox, // [west, south, east, north] or null
+        downloadUrl,
       };
     });
 

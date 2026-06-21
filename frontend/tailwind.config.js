@@ -31,6 +31,7 @@ export default {
         /* ── Admin palette (kept for admin pages) ── */
         'umbrella-bg': '#F8F8F8',
         'umbrella-bg-alt': '#F0F0F0',
+        'umbrella-dark': '#1A1A1A',
         'umbrella-accent': '#2D6A4F',
         'umbrella-accent-light': '#D8F3DC',
         'umbrella-text': '#1A1A1A',
