@@ -28,6 +28,9 @@ RUN npm install --omit=dev
 
 COPY --from=build /app/dist ./dist
 
+# Copy GeoJSON boundary files from build stage (needed at runtime to enumerate countries)
+COPY --from=build /app/geojson /app/geojson
+
 EXPOSE 4000
 
 CMD ["node", "dist/index.js"]
