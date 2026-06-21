@@ -73,9 +73,6 @@ spec:
           volumeMounts:
             - name: geoserver-data
               mountPath: /opt/geoserver/data_dir
-            - name: tiffs
-              mountPath: /data/tiffs
-              readOnly: true
             - name: clipped-rasters
               mountPath: /opt/clipped-rasters
               readOnly: true
@@ -102,10 +99,6 @@ spec:
         - name: clipped-rasters
           persistentVolumeClaim:
             claimName: clipped-rasters-pvc
-        - name: tiffs
-          hostPath:
-            path: /home/z/my-project/project/data/tiffs
-            type: DirectoryOrCreate
 
 ---
 # ─── Service ────────────────────────────────────────────────────

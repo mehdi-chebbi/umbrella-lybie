@@ -37,12 +37,6 @@ spec:
             - configMapRef:
                 name: umbrella-config
           volumeMounts:
-            - name: geojson
-              mountPath: /app/geojson
-              readOnly: true
-            - name: tiffs
-              mountPath: /data/tiffs
-              readOnly: true
             - name: clipped-rasters
               mountPath: /data/clipped-rasters
             - name: geoserver-data
@@ -65,14 +59,6 @@ spec:
             timeoutSeconds: 10
             failureThreshold: 3
       volumes:
-        - name: geojson
-          hostPath:
-            path: /home/z/my-project/project/mini-services/clip-service/geojson
-            type: DirectoryOrCreate
-        - name: tiffs
-          hostPath:
-            path: /home/z/my-project/project/data/tiffs
-            type: DirectoryOrCreate
         - name: clipped-rasters
           persistentVolumeClaim:
             claimName: clipped-rasters-pvc

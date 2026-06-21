@@ -36,23 +36,10 @@ spec:
           envFrom:
             - configMapRef:
                 name: umbrella-config
-          volumeMounts:
-            - name: geojson
-              mountPath: /app/geojson
-              readOnly: true
-            - name: tiffs
-              mountPath: /data/tiffs
-              readOnly: true
-
-      volumes:
-        - name: geojson
-          hostPath:
-            path: /home/z/my-project/project/mini-services/clip-service/geojson
-            type: DirectoryOrCreate
-        - name: tiffs
-          hostPath:
-            path: /home/z/my-project/project/data/tiffs
-            type: DirectoryOrCreate
+          # No volume mounts needed:
+          # - GeoJSON files are baked into the image at /app/geojson (GEOJSON_DIR)
+          # - Source tiffs live in the geoserver-data PVC (read by clip-service, not backend)
+          # - Backend only forwards file_path strings to clip-service; it never opens rasters
 
 ---
 # ─── Service ────────────────────────────────────────────────────
