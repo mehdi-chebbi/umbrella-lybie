@@ -27,6 +27,7 @@ COPY package.json package-lock.json* ./
 RUN npm install --omit=dev
 
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/geojson /app/geojson
 
 EXPOSE 4000
 
