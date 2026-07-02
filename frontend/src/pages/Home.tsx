@@ -252,7 +252,7 @@ export default function Home() {
             style={{ opacity: 0, animationDelay: '0.7s' }}
           >
             <p className="text-steel text-base md:text-[1.0625rem] leading-[1.75] max-w-[42ch]">
-              De la Méditerranée aux portes du Sahara, UMBRELLA combine télédétection, capteurs IoT et savoir local pour transformer la surveillance environnementale en action concrète.
+              This platform was developed under the Umbrella Project, an initiative funded by the Global Environment Facility (GEF) and implemented by the United Nations Environment Programme (UNEP). It is dedicated to monitoring land degradation and tracking progress towards achieving Land Degradation Neutrality (LDN) in Libya.
             </p>
 
             <div className="flex items-center gap-4 flex-wrap">
@@ -295,50 +295,291 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════ CHALLENGE — Split Dark/Light ═══════ */}
-      <section id="challenge" className="relative overflow-hidden">
+      {/* ═══════ ABOUT THE PROJECT ═══════ */}
+      <section className="relative bg-canvas py-20 md:py-28 overflow-hidden">
+        {/* Subtle radial glow */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-radial from-sand/[0.04] to-transparent pointer-events-none" />
+
+        <div className="relative max-w-[1200px] mx-auto px-6 lg:px-14">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+            {/* Left column — label */}
+            <div className="lg:col-span-4">
+              <RevealBlock>
+                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-4">
+                  About the Project
+                </p>
+              </RevealBlock>
+              <RevealBlock delay="reveal-d1">
+                <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] text-ink">
+                  Strengthening <span className="font-serif font-normal italic text-earth">LDN</span> in Libya
+                </h2>
+              </RevealBlock>
+            </div>
+
+            {/* Right column — content */}
+            <div className="lg:col-span-8 flex flex-col gap-8">
+              <RevealBlock delay="reveal-d1">
+                <p className="text-base text-steel leading-[1.8]">
+                  The Umbrella Project is a national initiative aimed at strengthening the country's institutional and technical capacities to support informed decision-making and effective implementation of actions towards Land Degradation Neutrality (LDN). The project is implemented by the Ministry of Agriculture and Livestock and Marine Resources (MALMR), with technical support from the Sahara and Sahel Observatory (OSS).
+                </p>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d2">
+                <p className="text-base text-steel leading-[1.8]">
+                  Libya ratified the United Nations Convention to Combat Desertification (UNCCD) on July 22, 1996, and has been a Party to the Convention since it entered into force on 26 December 1996. Since then, the Republic of Libya has demonstrated its commitment to addressing land degradation through a range of government-led programmes and projects supported by international partners, including the GEF and UNDP. In line with the 2030 Agenda for Sustainable Development and the UNCCD Strategic Framework 2018-2030, Libya has committed to achieving LDN as a key objective for sustainable land management and environmental resilience.
+                </p>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d3">
+                <p className="text-base text-steel leading-[1.8]">
+                  The Umbrella Project supports establishing this national platform to enhance the monitoring, assessment, and reporting of LDN-related indicators and strengthen national capacities for evidence-based decision-making. The platform provides a range of tools and resources designed to:
+                </p>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d4">
+                <ul className="flex flex-col gap-4">
+                  {[
+                    'Improve the accuracy and efficiency of land degradation monitoring and assessment',
+                    'Support land-use planning and sustainable land management practices',
+                    'Facilitate national and international reporting obligations, including those under the UNCCD',
+                    'Strengthen decision-making processes aimed at achieving and maintaining LDN in Libya',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-4 group">
+                      <span className="mt-2.5 w-[6px] h-[6px] rounded-full bg-sand flex-shrink-0 group-hover:scale-150 transition-transform duration-300" />
+                      <span className="text-sm text-steel leading-[1.7]">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </RevealBlock>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom divider */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-wheat/50 to-transparent" />
+      </section>
+
+      {/* ═══════ UNCCD ENGAGEMENT ═══════ */}
+      <section className="relative bg-surface py-20 md:py-28 overflow-hidden">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
+          <div className="bg-canvas border border-wheat/50 rounded-2xl overflow-hidden">
+            <div className="p-8 md:p-12 lg:p-16">
+              <RevealBlock>
+                <div className="flex items-center gap-3 mb-8">
+                  <span className="w-8 h-[2px] bg-sand" />
+                  <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
+                    Box 1
+                  </p>
+                </div>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d1">
+                <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-8">
+                  Libya's engagement with the <span className="font-serif font-normal italic text-earth">UNCCD</span>
+                </h2>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d2">
+                <p className="text-base text-steel leading-[1.8] mb-6 max-w-[72ch]">
+                  Libya has been a Party to the UNCCD since 1998 and has progressively strengthened its engagement through national reporting, land degradation monitoring, and the integration of Land Degradation Neutrality (LDN) principles into its environmental management efforts. Despite challenges related to institutional capacity and prolonged political instability, the country has demonstrated renewed commitment to meeting its obligations under the Convention and improving sustainable land management.
+                </p>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d3">
+                <p className="text-base text-steel leading-[1.8] max-w-[72ch]">
+                  Libya's engagement with the UNCCD focuses on addressing the country's major environmental challenges, including desertification, land degradation, recurrent drought, and the sustainable management of fragile dryland ecosystems. Over 90% of Libya consists of arid and hyper-arid environments; combating land degradation remains thus a national priority closely linked to food security, water resource management, biodiversity conservation, and climate resilience.
+                </p>
+              </RevealBlock>
+            </div>
+
+            {/* Image placeholder */}
+            <RevealBlock delay="reveal-d4">
+              <div className="relative h-56 md:h-72 lg:h-80 bg-ink/5 border-t border-wheat/30">
+                <div className="absolute inset-0 flex items-center justify-center gap-3">
+                  <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
+                    <Globe size={18} className="text-wheat" />
+                  </div>
+                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
+                    Image placeholder
+                  </span>
+                </div>
+              </div>
+            </RevealBlock>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════ LAND DEGRADATION IN LIBYA ═══════ */}
+      <section className="relative bg-canvas py-20 md:py-28 overflow-hidden">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
+          <div className="bg-canvas border border-wheat/50 rounded-2xl overflow-hidden">
+            <div className="p-8 md:p-12 lg:p-16">
+              <RevealBlock>
+                <div className="flex items-center gap-3 mb-8">
+                  <span className="w-8 h-[2px] bg-sand" />
+                  <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
+                    Box 2
+                  </p>
+                </div>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d1">
+                <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-8">
+                  Land degradation in <span className="font-serif font-normal italic text-earth">Libya</span>
+                </h2>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d2">
+                <p className="text-base text-steel leading-[1.8] mb-10 max-w-[72ch]">
+                  Land degradation is one of Libya's most significant environmental challenges, driven by the country's predominantly arid climate, limited natural resources, and increasing human pressures. With approximately 90-95% of its territory classified as desert, productive land is confined to a narrow Mediterranean coastal belt and a few inland oases, making these areas particularly vulnerable to degradation. Consequently, protecting land resources is essential for ensuring food security, conserving biodiversity, safeguarding water resources, and enhancing resilience to climate change.
+                </p>
+              </RevealBlock>
+
+              {/* Main drivers */}
+              <RevealBlock delay="reveal-d3">
+                <h3 className="font-display text-lg font-bold text-ink mb-6 flex items-center gap-3">
+                  <span className="w-5 h-px bg-sand" />
+                  Main drivers
+                </h3>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d3">
+                <p className="text-base text-steel leading-[1.8] mb-6 max-w-[72ch]">
+                  Land degradation in Libya results from a combination of natural and anthropogenic factors, including:
+                </p>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d4">
+                <ul className="flex flex-col gap-4 mb-12">
+                  {[
+                    'Desertification and sand encroachment, which threaten agricultural lands, infrastructure, and settlements, particularly along the northern coastal zone and around oasis systems.',
+                    'Prolonged and recurrent droughts, reducing vegetation cover, soil moisture, and agricultural productivity.',
+                    'Wind erosion, one of the country\'s most widespread degradation processes, affecting large areas of exposed soils in arid and semi-arid regions.',
+                    'Water scarcity and groundwater overexploitation, leading to declining water tables, soil degradation, and increasing pressure on irrigated agriculture.',
+                    'Soil salinization, particularly in irrigated coastal areas and oases, caused by inappropriate irrigation practices, seawater intrusion, and poor drainage.',
+                    'Overgrazing, especially in rangelands, resulting in vegetation loss, soil compaction, and reduced ecosystem productivity.',
+                    'Unsustainable agricultural practices, including cultivation of marginal lands and inadequate soil conservation measures.',
+                    'Urban expansion and infrastructure development, contributing to the loss and fragmentation of fertile agricultural land.',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-4 group">
+                      <span className="mt-2.5 w-[6px] h-[6px] rounded-full bg-sand flex-shrink-0 group-hover:scale-150 transition-transform duration-300" />
+                      <span className="text-sm text-steel leading-[1.7]">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </RevealBlock>
+
+              {/* Main forms */}
+              <RevealBlock delay="reveal-d3">
+                <h3 className="font-display text-lg font-bold text-ink mb-6 flex items-center gap-3">
+                  <span className="w-5 h-px bg-sand" />
+                  Main forms of land degradation
+                </h3>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d4">
+                <p className="text-base text-steel leading-[1.8] mb-6 max-w-[72ch]">
+                  The principal forms of land degradation observed in Libya include:
+                </p>
+              </RevealBlock>
+
+              <RevealBlock delay="reveal-d4">
+                <ul className="flex flex-col gap-3">
+                  {[
+                    'Wind erosion',
+                    'Water erosion in localized mountainous and coastal areas',
+                    'Soil salinization',
+                    'Declining vegetation cover and rangeland degradation',
+                    'Sand dune movement and desert encroachment',
+                    'Loss of soil fertility and organic matter',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-4 group">
+                      <span className="mt-2.5 w-[6px] h-[6px] rounded-full bg-earth flex-shrink-0 group-hover:scale-150 transition-transform duration-300" />
+                      <span className="text-sm text-steel leading-[1.7]">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </RevealBlock>
+            </div>
+
+            {/* Image placeholder */}
+            <RevealBlock delay="reveal-d4">
+              <div className="relative h-56 md:h-72 lg:h-80 bg-ink/5 border-t border-wheat/30">
+                <div className="absolute inset-0 flex items-center justify-center gap-3">
+                  <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
+                    <Globe size={18} className="text-wheat" />
+                  </div>
+                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
+                    Image placeholder
+                  </span>
+                </div>
+              </div>
+            </RevealBlock>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════ LDN PLATFORM ROLE — Split Dark/Light ═══════ */}
+      <section className="relative overflow-hidden">
         <div className="grid lg:grid-cols-2">
-          {/* Dark side */}
+          {/* Dark side — visual panel */}
           <div className="bg-ink text-white p-10 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden">
-            <div className="absolute -top-1/2 -right-[30%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
+            <div className="absolute -bottom-1/3 -left-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
 
             <RevealBlock>
               <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-6">
-                Dégradation des terres — Afrique du Nord
+                National LDN Platform — Libya
               </p>
             </RevealBlock>
 
             <RevealBlock delay="reveal-d1">
-              <p className="font-mono text-[clamp(5rem,12vw,10rem)] font-medium tracking-[-0.06em] leading-[0.85] text-white mb-8">
-                90<span className="text-[0.4em] text-sand align-super ml-[-0.1em]">%</span>
-              </p>
+              <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-[-0.04em] leading-[0.9] text-white mb-8">
+                The role of
+                <br />
+                the <span className="font-serif font-normal italic text-sand">LDN</span>
+                <br />
+                platform
+              </h2>
             </RevealBlock>
 
             <RevealBlock delay="reveal-d2">
-              <p className="text-base text-white/50 max-w-[32ch] leading-[1.7]">
-                De la superficie de la Libye est classée comme zone aride ou semi-aride, rendant la dégradation des terres existentielle pour les communautés et la biodiversité.
+              <p className="text-base text-white/50 max-w-[34ch] leading-[1.7]">
+                The Libya LDN Platform serves as a centralized system for monitoring land degradation, integrating environmental, geospatial, and hydrological data into a single access point.
               </p>
             </RevealBlock>
 
-            {/* Terminal */}
+            {/* Terminal-style data display */}
             <RevealBlock delay="reveal-d3">
               <div className="mt-10 bg-white/[0.04] border border-white/[0.06] rounded-xl overflow-hidden">
                 <div className="flex items-center gap-1.5 px-4 py-3 border-b border-white/[0.06]">
                   <div className="w-[7px] h-[7px] rounded-full bg-white/10" />
                   <div className="w-[7px] h-[7px] rounded-full bg-white/10" />
-                  <div className="w-[7px] h-[7px] rounded-full bg-sand animate-live-blink" />
+                  <div className="w-[7px] h-[7px] rounded-full bg-earth animate-live-blink" />
                   <span className="font-mono text-[0.5625rem] uppercase tracking-[0.15em] text-white/30 ml-2">
-                    umbrella-monitor — feed live
+                    ldn-platform — data integration
                   </span>
                 </div>
-                <div className="p-5 font-mono text-[0.6875rem] leading-[2] text-white/40">
-                  {terminalLines.map((line, i) => (
-                    <div key={i} className="flex gap-3">
-                      <span className="text-sand">{line.prompt}</span>
-                      <span className="text-white/60">{line.key}</span>
-                      <span className={line.warn ? 'text-[#E8A838]' : 'text-white/35'}>{line.val}</span>
-                    </div>
-                  ))}
+                <div className="p-5 font-mono text-[0.6875rem] leading-[2.2] text-white/40">
+                  <div className="flex gap-3">
+                    <span className="text-sand">▸</span>
+                    <span className="text-white/60">monitoring</span>
+                    <span className="text-white/35">land-degradation</span>
+                  </div>
+                  <div className="flex gap-3">
+                    <span className="text-sand">▸</span>
+                    <span className="text-white/60">geospatial</span>
+                    <span className="text-white/35">22-regions</span>
+                  </div>
+                  <div className="flex gap-3">
+                    <span className="text-sand">▸</span>
+                    <span className="text-white/60">indicators</span>
+                    <span className="text-white/35">SDG 15.3.1</span>
+                  </div>
+                  <div className="flex gap-3">
+                    <span className="text-sand">▸</span>
+                    <span className="text-white/60">status</span>
+                    <span className="text-earth">active</span>
+                  </div>
                   <div className="flex gap-3">
                     <span className="text-sand">&gt;</span>
                     <span className="inline-block w-[6px] h-[12px] bg-sand animate-cursor-blink align-middle ml-0.5" />
@@ -348,449 +589,210 @@ export default function Home() {
             </RevealBlock>
           </div>
 
-          {/* Light side */}
+          {/* Light side — content */}
           <div className="bg-canvas p-10 md:p-12 lg:p-16 flex flex-col justify-center">
             <RevealBlock>
-              <p className="section-eyebrow">Le contexte</p>
+              <p className="section-eyebrow">Platform capabilities</p>
             </RevealBlock>
 
             <RevealBlock delay="reveal-d1">
-              <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] mb-6">
-                La Libye fait face à une <span className="font-serif font-normal italic">urgence</span> silencieuse
-              </h2>
-            </RevealBlock>
-
-            <RevealBlock delay="reveal-d2">
-              <p className="text-base text-steel max-w-[44ch] leading-[1.75] mb-8">
-                La désertification avance, les nappes phréatiques s'épuisent, et la biodiversité s'effondre. Le programme UMBRELLA Libye, financé par le FEM et mis en œuvre par le PNUD, déploie une infrastructure de surveillance sans précédent pour le pays.
+              <p className="text-base text-steel max-w-[48ch] leading-[1.8] mb-8">
+                Through automated processes, the platform provides access to data and information resources aligned with the strategic objectives and reporting indicators of the United Nations Convention to Combat Desertification (UNCCD). In doing so, it contributes to:
               </p>
             </RevealBlock>
 
             <div className="flex flex-col gap-3">
-              {challengeFacts.map((fact, i) => (
-                <RevealBlock key={i} delay={`reveal-d${i + 3}`}>
-                  <div className="flex items-center gap-4 p-4 bg-surface border border-wheat/50 rounded-lg transition-transform duration-300 hover:translate-x-1.5 hover:border-sand-light">
-                    <span className="font-mono text-xl font-semibold text-sand tracking-[-0.03em] min-w-[4rem]">{fact.num}</span>
-                    <span className="text-sm text-steel leading-[1.5]">{fact.text}</span>
+              {[
+                { num: '01', text: 'Improving the accuracy of land degradation monitoring at both national and regional levels.' },
+                { num: '02', text: 'Supporting sustainable land-use planning and agricultural management.' },
+                { num: '03', text: 'Facilitating the measurement and reporting of progress towards Land Degradation Neutrality (LDN) through Sustainable Development Goal (SDG) Indicator 15.3.1.' },
+                { num: '04', text: 'Strengthening evidence-based decision-making for environmental policies and land restoration strategies.' },
+              ].map((item, i) => (
+                <RevealBlock key={i} delay={`reveal-d${i + 2}`}>
+                  <div className="flex items-start gap-4 p-4 bg-surface border border-wheat/50 rounded-lg transition-transform duration-300 hover:translate-x-1.5 hover:border-sand-light">
+                    <span className="font-mono text-xl font-semibold text-sand tracking-[-0.03em] min-w-[2.5rem] pt-0.5">{item.num}</span>
+                    <span className="text-sm text-steel leading-[1.6]">{item.text}</span>
                   </div>
                 </RevealBlock>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ═══════ ABOUT ═══════ */}
-      <section id="about" className="py-24 md:py-32 bg-ink text-white relative overflow-hidden">
-        <div className="absolute top-[30%] right-[-10%] w-[400px] h-[400px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
-
-        <div className="max-w-[1360px] mx-auto px-6 lg:px-14">
-          <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-            {/* Image */}
-            <RevealBlock>
-              <div className="relative">
-                <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src={aboutImage}
-                    alt="Terre craquelée — dégradation des sols en Libye"
-                    className="w-full h-[500px] md:h-[650px] object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                  />
-                </div>
-                <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 border border-white/10 p-4 md:p-6 bg-ink rounded-xl">
-                  <p className="font-mono text-3xl md:text-4xl font-medium tracking-[-0.03em]">2022</p>
-                  <p className="font-mono text-[0.5625rem] uppercase tracking-[0.15em] text-white/40 mt-1">
-                    Lancement du Programme
-                  </p>
-                </div>
-              </div>
-            </RevealBlock>
-
-            {/* Text */}
-            <div>
-              <RevealBlock>
-                <p className="section-eyebrow" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                  À Propos
-                </p>
-              </RevealBlock>
-
-              <RevealBlock delay="reveal-d1">
-                <h2 className="font-display text-4xl md:text-5xl font-bold tracking-[-0.03em] mb-8">
-                  Le Programme
-                  <br />
-                  <span className="font-serif font-normal italic">en Libye</span>
-                </h2>
-              </RevealBlock>
-
-              <RevealBlock delay="reveal-d2">
-                <div className="space-y-5 text-sm leading-[1.75] text-white/60">
-                  <p>
-                    UMBRELLA Libye est un programme financé par le Fonds pour l&apos;Environnement Mondial
-                    (FEM) et mis en œuvre par le Programme des Nations Unies pour l&apos;Environnement
-                    (PNUE), en partenariat avec le gouvernement libyen.
-                  </p>
-                  <p>
-                    Du littoral méditerranéen aux confins du Sahara, le programme combine télédétection
-                    satellitaire, capteurs IoT et participation communautaire pour fournir des données
-                    environnementales fiables et exploitables.
-                  </p>
-                  <p>
-                    Sa mission : surveiller la dégradation des terres et protéger la biodiversité dans
-                    l&apos;un des pays les plus arides d&apos;Afrique du Nord.
-                  </p>
-                </div>
-              </RevealBlock>
-
-              {/* Technologies */}
-              <RevealBlock delay="reveal-d3">
-                <div className="mt-10 pt-8 border-t border-white/10">
-                  <p className="font-mono text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-white/30 mb-4">
-                    Technologies
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {['Télédétection', 'SIG Open Source', 'Capteurs IoT', 'Drones', 'ADN environnemental'].map(
-                      (tool) => (
-                        <span
-                          key={tool}
-                          className="px-3 py-1.5 border border-white/10 rounded-md font-mono text-[0.6875rem] text-white/50 transition-colors duration-300 hover:border-sand hover:text-sand"
-                        >
-                          {tool}
-                        </span>
-                      )
-                    )}
-                  </div>
-                </div>
-              </RevealBlock>
-
-              {/* Engagements */}
-              <RevealBlock delay="reveal-d4">
-                <div className="mt-8 pt-8 border-t border-white/10">
-                  <p className="font-mono text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-white/30 mb-4">
-                    Engagements
-                  </p>
-                  <div className="space-y-3">
-                    {[
-                      { name: 'Convention sur la Lutte contre la Désertification (CNULCD)', year: 'Cadre' },
-                      { name: 'Convention sur la Diversité Biologique (CDB)', year: 'Cadre' },
-                      { name: 'Objectifs de Développement Durable (ODD 15)', year: 'Cible' },
-                    ].map((item) => (
-                      <div key={item.name} className="flex justify-between items-center">
-                        <span className="text-sm text-white/60">{item.name}</span>
-                        <span className="font-mono text-[0.6875rem] text-white/30">{item.year}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </RevealBlock>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════ AXES D'ACTION — Vertical Staggered ═══════ */}
-      <section id="axes" className="py-24 md:py-32 relative overflow-hidden">
-        <div className="absolute top-[30%] right-[-10%] w-[400px] h-[400px] rounded-full bg-radial from-sand-glow to-transparent pointer-events-none" />
-
-        <div className="max-w-[1360px] mx-auto px-6 lg:px-14">
-          <div className="mb-16">
-            <RevealBlock>
-              <p className="section-eyebrow">Axes d'intervention</p>
-            </RevealBlock>
-            <RevealBlock delay="reveal-d1">
-              <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.1] mb-4">
-                Quatre piliers pour <span className="font-serif font-normal italic">préserver</span> les terres
-              </h2>
-            </RevealBlock>
-            <RevealBlock delay="reveal-d2">
-              <p className="text-base text-steel max-w-[48ch] leading-[1.7]">
-                Chaque axe est une couche de signal qui se renforce mutuellement — de la collecte brute à la décision éclairée.
+            <RevealBlock delay="reveal-d4">
+              <p className="mt-8 text-sm text-steel/70 max-w-[48ch] leading-[1.8] border-l-2 border-sand/30 pl-4">
+                By transforming data into actionable information, the platform enables stakeholders in Libya involved in combating desertification and promoting sustainable land management to better understand land degradation dynamics and implement effective measures towards achieving Land Degradation Neutrality (LDN).
               </p>
             </RevealBlock>
           </div>
-
-          {/* Axes list with vertical connector */}
-          <div className="relative">
-            {/* Connector line */}
-            <div className="absolute left-6 lg:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-sand-light to-transparent" />
-
-            {axesAction.map((axis, i) => {
-              const Icon = axis.icon;
-              return (
-                <RevealBlock key={axis.num} delay={`reveal-d${Math.min(i + 1, 7)}`}>
-                  <div
-                    className={`grid grid-cols-[56px_1fr] lg:grid-cols-[64px_1fr] gap-6 lg:gap-10 py-10 lg:py-14 border-b border-wheat/50 relative ${
-                      i % 2 === 1 ? 'lg:pl-16' : ''
-                    }`}
-                  >
-                    {/* Marker */}
-                    <div className="flex justify-center lg:justify-start">
-                      <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-surface border-2 border-sand-light flex items-center justify-center relative z-10 transition-all duration-400 hover:bg-sand hover:border-sand hover:scale-110 group">
-                        <span className="font-mono text-sm lg:text-base font-semibold text-sand group-hover:text-white transition-colors">{axis.num}</span>
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="group">
-                      <p className="font-mono text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-sand mb-3">
-                        {axis.label}
-                      </p>
-                      <h3 className="font-display text-lg md:text-[1.75rem] font-bold tracking-[-0.02em] leading-[1.2] mb-3 transition-colors duration-300 group-hover:text-sand">
-                        {axis.title}
-                      </h3>
-                      <p className="text-[0.9375rem] text-steel max-w-[50ch] leading-[1.7] mb-4">
-                        {axis.description}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {axis.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="font-mono text-[0.5625rem] font-medium uppercase tracking-[0.08em] px-3 py-1.5 rounded-full border border-wheat/50 text-steel transition-all duration-300 group-hover:border-sand-light group-hover:text-sand group-hover:bg-sand-glow"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </RevealBlock>
-              );
-            })}
-          </div>
         </div>
       </section>
 
-      {/* ═══════ PROJET PHARE — Cinematic Spotlight ═══════ */}
-      <section id="projet" className="py-24 md:py-32">
-        <div className="max-w-[1360px] mx-auto px-6 lg:px-14">
+      {/* ═══════ UMBRELLA PROJECT IN LIBYA ═══════ */}
+      <section className="relative bg-ink text-white py-20 md:py-28 overflow-hidden">
+        <div className="absolute top-[20%] left-[-10%] w-[400px] h-[400px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
+
+        <div className="relative max-w-[1200px] mx-auto px-6 lg:px-14">
+          {/* Image placeholder */}
           <RevealBlock>
-            <p className="section-eyebrow">Projet phare</p>
+            <div className="relative h-56 md:h-72 lg:h-80 bg-white/[0.03] border border-white/[0.06] rounded-2xl mb-16">
+              <div className="absolute inset-0 flex items-center justify-center gap-3">
+                <div className="w-10 h-10 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center">
+                  <Globe size={18} className="text-white/30" />
+                </div>
+                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/30">
+                  Image placeholder
+                </span>
+              </div>
+            </div>
+          </RevealBlock>
+
+          {/* Heading */}
+          <RevealBlock>
+            <div className="flex items-center gap-3 mb-6">
+              <span className="w-8 h-[2px] bg-sand" />
+              <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
+                The Umbrella Project
+              </p>
+            </div>
           </RevealBlock>
 
           <RevealBlock delay="reveal-d1">
-            <div className="relative rounded-3xl overflow-hidden min-h-[520px] flex items-end bg-gradient-to-br from-ink via-charcoal to-[#4A4039]">
-              {/* Background effects */}
-              <div className="absolute inset-0 opacity-[0.08]" style={{
-                backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(194,149,106,0.4) 0%, transparent 50%), radial-gradient(circle at 80% 30%, rgba(45,106,79,0.3) 0%, transparent 50%)',
-              }} />
-              <div className="absolute inset-0 opacity-[0.03] paper-texture" />
-
-              {/* Topographic lines */}
-              <div className="absolute inset-0 opacity-[0.06]">
-                <svg viewBox="0 0 1200 520" className="w-full h-full" preserveAspectRatio="none">
-                  <path d="M0 400 Q150 300 300 350 T600 280 T900 320 T1200 250" fill="none" stroke="white" strokeWidth="0.5"/>
-                  <path d="M0 420 Q150 340 300 380 T600 310 T900 340 T1200 270" fill="none" stroke="white" strokeWidth="0.5"/>
-                  <path d="M0 440 Q150 370 300 400 T600 340 T900 370 T1200 290" fill="none" stroke="white" strokeWidth="0.5"/>
-                  <path d="M0 460 Q150 400 300 420 T600 370 T900 390 T1200 320" fill="none" stroke="white" strokeWidth="0.5"/>
-                </svg>
-              </div>
-
-              {/* Content */}
-              <div className="relative z-10 p-8 md:p-12 lg:p-16 w-full">
-                <div className="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-end">
-                  <div>
-                    <div className="inline-flex items-center gap-2 font-mono text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-sand bg-sand/[0.12] px-4 py-2 rounded-full mb-6">
-                      <span className="w-[5px] h-[5px] rounded-full bg-sand" />
-                      Projet phare — En cours
-                    </div>
-                    <h3 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold text-white tracking-[-0.03em] leading-[1.15] mb-4">
-                      Oasis de <span className="font-serif font-normal italic">Ghadames</span>
-                    </h3>
-                    <p className="text-[0.9375rem] text-white/50 max-w-[42ch] leading-[1.7]">
-                      Site du patrimoine mondial de l&apos;UNESCO. Surexploitation de la nappe phréatique, désertification encerclante. Monitoring continu déployé depuis 2022.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-3 mt-6 lg:mt-0 lg:justify-end">
-                    {phareMetadata.map((chip) => (
-                      <span
-                        key={chip.label}
-                        className="font-mono text-[0.5625rem] font-medium uppercase tracking-[0.08em] text-white/50 px-3 py-2 rounded-lg border border-white/[0.08] bg-white/[0.03] transition-all duration-300 hover:border-sand hover:text-sand"
-                      >
-                        {chip.label}: {chip.value}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+            <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] mb-12">
+              The Umbrella project in <span className="font-serif font-normal italic text-sand">Libya</span>
+            </h2>
           </RevealBlock>
-        </div>
-      </section>
 
-      {/* ═══════ ACTUALITÉS — Editorial Cards ═══════ */}
-      <section id="actualites" className="py-24 md:py-32 bg-surface border-t border-wheat/50">
-        <div className="max-w-[1360px] mx-auto px-6 lg:px-14">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-            <div>
-              <RevealBlock>
-                <p className="section-eyebrow">Actualités</p>
-              </RevealBlock>
-              <RevealBlock delay="reveal-d1">
-                <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em]">
-                  Derniers <span className="font-serif font-normal italic">rapports</span>
-                </h2>
-              </RevealBlock>
-            </div>
+          {/* Overall Objective */}
+          <RevealBlock delay="reveal-d1">
+            <h3 className="font-display text-lg font-bold mb-6 flex items-center gap-3">
+              <span className="w-5 h-px bg-sand" />
+              Overall Objective
+            </h3>
+          </RevealBlock>
+
+          <RevealBlock delay="reveal-d2">
+            <p className="text-base text-white/60 leading-[1.8] mb-12 max-w-[72ch]">
+              The Umbrella Project aims to strengthen the institutional and professional capacities of participating countries to improve monitoring and reporting under the United Nations Convention to Combat Desertification (UNCCD). The project seeks to support African countries in achieving and sustaining global environmental protection goals.
+            </p>
+          </RevealBlock>
+
+          {/* Objectives and Key Actions */}
+          <RevealBlock delay="reveal-d1">
+            <h3 className="font-display text-lg font-bold mb-6 flex items-center gap-3">
+              <span className="w-5 h-px bg-sand" />
+              Objectives and Key Actions of the Umbrella Project in Libya
+            </h3>
+          </RevealBlock>
+
+          <RevealBlock delay="reveal-d2">
+            <p className="text-base text-white/60 leading-[1.8] mb-6 max-w-[72ch]">
+              The Umbrella Project is currently one of the main international initiatives supporting Libya's implementation of the UNCCD, particularly for preparing the country's 2026 National Report and strengthening national capacities for monitoring land degradation and achieving Land Degradation Neutrality (LDN).
+            </p>
+          </RevealBlock>
+
+          <RevealBlock delay="reveal-d3">
+            <p className="text-base text-white/60 leading-[1.8] mb-6 max-w-[72ch]">
+              Led by the Ministry of Agriculture and Livestock and Marine Resources, with technical support from the Sahara and Sahel Observatory (OSS), the Umbrella Project aims to support Libya in fulfilling its commitments under the UNCCD.
+            </p>
+          </RevealBlock>
+
+          <RevealBlock delay="reveal-d4">
+            <p className="text-base text-white/60 leading-[1.8] mb-12 max-w-[72ch]">
+              This support is provided through the establishment of a permanent Land Degradation Neutrality (LDN) monitoring and reporting mechanism, as well as the implementation of actions aimed at maintaining and enhancing the quality and quantity of land resources to achieve LDN.
+            </p>
+          </RevealBlock>
+
+          {/* Actors and beneficiaries */}
+          <RevealBlock delay="reveal-d1">
+            <h3 className="font-display text-lg font-bold mb-6 flex items-center gap-3">
+              <span className="w-5 h-px bg-sand" />
+              Actors and beneficiaries
+            </h3>
+          </RevealBlock>
+
+          <RevealBlock delay="reveal-d2">
+            <p className="text-base text-white/60 leading-[1.8] mb-6 max-w-[72ch]">
+              The main actors and beneficiaries of the Umbrella project are primarily members of the National Committee to Combat Desertification (CNLCD), which is Libya's primary inter-ministerial body mandated to implement and coordinate the UN Convention to Combat Desertification (UNCCD). This Committee is led by the Ministry of Agriculture and Livestock and Marine Resources of Libya.
+            </p>
+          </RevealBlock>
+
+          <RevealBlock delay="reveal-d3">
+            <p className="text-base text-white/60 leading-[1.8] mb-8 max-w-[72ch]">
+              The Committee comprises a spectrum of relevant stakeholders from other ministries, authorities, and agencies involved in the key sectors of sustainable land management, notably environment, agriculture, land management, land use planning, and development control.
+            </p>
+          </RevealBlock>
+
+          <RevealBlock delay="reveal-d3">
+            <p className="text-sm text-white/40 leading-[1.7] mb-10">
+              A non-exhaustive list is provided below.
+            </p>
+          </RevealBlock>
+
+          <div className="grid md:grid-cols-2 gap-10">
+            {/* Direct beneficiaries */}
             <RevealBlock delay="reveal-d2">
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 border border-wheat/50 text-steel px-5 py-2.5 rounded-lg font-display text-sm font-medium transition-all duration-300 hover:border-sand hover:text-sand"
-              >
-                Tous les articles
-                <ArrowRight size={14} />
-              </a>
-            </RevealBlock>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-[5fr_3fr_3fr] gap-6">
-            {stories.map((story, i) => (
-              <RevealBlock key={story.title} delay={`reveal-d${i + 1}`}>
-                <article className="group cursor-pointer bg-canvas border border-wheat/50 rounded-2xl overflow-hidden transition-transform duration-400 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-12px_rgba(28,25,23,0.06)]">
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={story.image}
-                      alt={story.title}
-                      className="w-full aspect-[16/10] object-cover img-reveal"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-                    <span className="absolute top-4 left-4 font-mono text-[0.5rem] font-semibold uppercase tracking-[0.12em] text-white bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full">
-                      {story.category}
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <p className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted mb-3">{story.date}</p>
-                    <h3 className="font-display text-lg font-bold tracking-[-0.02em] leading-[1.3] mb-2 group-hover:text-sand transition-colors">
-                      {story.title}
-                    </h3>
-                    <p className="text-sm text-steel leading-[1.6] line-clamp-3">{story.description}</p>
-                  </div>
-                </article>
-              </RevealBlock>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════ CONTACT — Split Layout ═══════ */}
-      <section id="contact" className="relative overflow-hidden">
-        <div className="grid lg:grid-cols-2">
-          {/* Atmosphere side */}
-          <div className="bg-gradient-to-br from-ink to-charcoal p-10 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden">
-            <div className="absolute -top-[20%] -right-[20%] w-[400px] h-[400px] rounded-full bg-radial from-sand/[0.08] to-transparent pointer-events-none" />
-
-            <RevealBlock>
-              <p className="section-eyebrow">Contact</p>
+              <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-8">
+                <h4 className="font-display text-base font-bold text-sand mb-6">Direct beneficiaries</h4>
+                <ul className="flex flex-col gap-3">
+                  {[
+                    'Ministry of Agriculture and Livestock and Marine Resources',
+                    'Ministry of Environment',
+                    'National UNCCD Focal Point',
+                    'National Steering Committee',
+                    'Water authorities',
+                    'Forestry and rangeland departments',
+                    'Agricultural research institutes',
+                    'Universities and research institutions',
+                    'Municipal authorities',
+                    'Civil society organizations',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 group">
+                      <span className="mt-2.5 w-[5px] h-[5px] rounded-full bg-sand flex-shrink-0 group-hover:scale-150 transition-transform duration-300" />
+                      <span className="text-sm text-white/60 leading-[1.6]">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </RevealBlock>
 
-            <RevealBlock delay="reveal-d1">
-              <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold text-white tracking-[-0.035em] leading-[1.1] mb-6">
-                Engagez le <span className="font-serif font-normal italic">dialogue</span>
-              </h2>
-            </RevealBlock>
-
-            <RevealBlock delay="reveal-d2">
-              <p className="text-base text-white/40 max-w-[38ch] leading-[1.7] mb-10">
-                Recherche, partenariat, demande d&apos;accès à la plateforme ou simple question — notre équipe répond sous 48 heures.
-              </p>
-            </RevealBlock>
-
+            {/* Indirect beneficiaries */}
             <RevealBlock delay="reveal-d3">
-              <div className="flex flex-col gap-4">
-                {[
-                  { icon: Mail, text: 'contact@umbrella-libye.org' },
-                  { icon: MapPin, text: 'Tripoli, Libye' },
-                  { icon: Clock, text: 'Réponse sous 48h' },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={item.text} className="flex items-center gap-3 text-sm text-white/50">
-                      <Icon size={16} className="text-sand flex-shrink-0" />
-                      {item.text}
-                    </div>
-                  );
-                })}
+              <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-8">
+                <h4 className="font-display text-base font-bold text-earth mb-6">Indirect beneficiaries</h4>
+                <ul className="flex flex-col gap-3">
+                  {[
+                    'Farmers and agricultural producers',
+                    'Pastoralists and livestock keepers',
+                    'Rural communities living in drought-prone and degraded areas',
+                    'Local communities dependent on natural resources',
+                    'Women and youth, whose participation is explicitly promoted throughout the project',
+                    'Civil society organizations and NGOs',
+                    'National decision-makers and planners',
+                    'Development partners supporting sustainable land management and climate resilience',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 group">
+                      <span className="mt-2.5 w-[5px] h-[5px] rounded-full bg-earth flex-shrink-0 group-hover:scale-150 transition-transform duration-300" />
+                      <span className="text-sm text-white/60 leading-[1.6]">{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </RevealBlock>
           </div>
-
-          {/* Form side */}
-          <div className="bg-canvas p-10 md:p-12 lg:p-16 flex flex-col justify-center">
-            <form onSubmit={handleFormSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label className="font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-steel">
-                  Prénom
-                </label>
-                <input
-                  type="text"
-                  required
-                  className="w-full border border-wheat/50 rounded-lg py-3 px-4 text-sm bg-surface text-ink transition-all duration-300 placeholder:text-muted"
-                  placeholder="Votre prénom"
-                />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-steel">
-                  Nom
-                </label>
-                <input
-                  type="text"
-                  required
-                  className="w-full border border-wheat/50 rounded-lg py-3 px-4 text-sm bg-surface text-ink transition-all duration-300 placeholder:text-muted"
-                  placeholder="Votre nom"
-                />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-steel">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  required
-                  className="w-full border border-wheat/50 rounded-lg py-3 px-4 text-sm bg-surface text-ink transition-all duration-300 placeholder:text-muted"
-                  placeholder="vous@organisation.org"
-                />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-steel">
-                  Organisation
-                </label>
-                <input
-                  type="text"
-                  className="w-full border border-wheat/50 rounded-lg py-3 px-4 text-sm bg-surface text-ink transition-all duration-300 placeholder:text-muted"
-                  placeholder="Votre organisation"
-                />
-              </div>
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-steel">
-                  Type de demande
-                </label>
-                <select className="w-full border border-wheat/50 rounded-lg py-3 px-4 text-sm bg-surface text-ink cursor-pointer appearance-none bg-[url('data:image/svg+xml,%3Csvg_xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22_width%3D%2212%22_height%3D%2212%22_viewBox%3D%220_0_24_24%22_fill%3D%22none%22_stroke%3D%22%2378716C%22_stroke-width%3D%222%22%3E%3Cpath_d%3D%22M6_9l6_6_6-6%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_1rem_center] pr-10">
-                  <option>Demande d'information</option>
-                  <option>Demande d'accès plateforme</option>
-                  <option>Proposition de partenariat</option>
-                  <option>Demande de données</option>
-                  <option>Autre</option>
-                </select>
-              </div>
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-steel">
-                  Message
-                </label>
-                <textarea
-                  rows={4}
-                  className="w-full border border-wheat/50 rounded-lg py-3 px-4 text-sm bg-surface text-ink transition-all duration-300 resize-none placeholder:text-muted"
-                  placeholder="Décrivez votre demande..."
-                />
-              </div>
-              <div className="sm:col-span-2 mt-2">
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-3 bg-ink text-white px-6 py-3.5 rounded-lg font-display text-sm font-semibold relative overflow-hidden transition-transform duration-300 hover:shadow-[0_32px_64px_-16px_rgba(28,25,23,0.1)] active:scale-[0.97]"
-                >
-                  <span>Envoyer le message</span>
-                  <Send size={14} />
-                </button>
-              </div>
-            </form>
-          </div>
         </div>
+
+        {/* Image placeholder */}
+        <RevealBlock>
+          <div className="relative h-56 md:h-72 lg:h-80 bg-white/[0.03] border border-white/[0.06] rounded-2xl mt-16">
+            <div className="absolute inset-0 flex items-center justify-center gap-3">
+              <div className="w-10 h-10 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center">
+                <Globe size={18} className="text-white/30" />
+              </div>
+              <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/30">
+                Image placeholder
+              </span>
+            </div>
+          </div>
+        </RevealBlock>
       </section>
 
       <Footer />

@@ -12,6 +12,7 @@ import chatRoutes from './routes/chat.js';
 import layerRoutes from './routes/layers.js';
 import groupRoutes from './routes/groups.js';
 import clipRoutes from './routes/clip.js';
+import resourceRoutes from './routes/resources.js';
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -42,6 +43,7 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/layers', layerRoutes);
 app.use('/api/groups', groupRoutes);
 app.use('/api/clip', clipRoutes);
+app.use('/api/resources', resourceRoutes);
 
 // ─── Static file serving for clipped rasters (TIFF downloads) ───────────
 // Clip-service writes .tif files to CLIP_OUTPUT_DIR (default /data/clipped-rasters).

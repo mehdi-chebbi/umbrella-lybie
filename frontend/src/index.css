@@ -167,6 +167,13 @@ input:focus, textarea:focus, select:focus {
   background: #C2956A;
 }
 
+/* ── Resources file list scrollbar ── */
+.resources-scroll::-webkit-scrollbar { width: 5px; }
+.resources-scroll::-webkit-scrollbar-track { background: transparent; }
+.resources-scroll::-webkit-scrollbar-thumb { background: rgba(194,149,106,0.25); border-radius: 4px; }
+.resources-scroll::-webkit-scrollbar-thumb:hover { background: rgba(194,149,106,0.45); }
+.resources-scroll { scrollbar-width: thin; scrollbar-color: rgba(194,149,106,0.25) transparent; }
+
 /* ── Geoportail sidebar scrollbar ── */
 .geo-sidebar-scroll::-webkit-scrollbar { width: 4px; }
 .geo-sidebar-scroll::-webkit-scrollbar-track { background: transparent; }

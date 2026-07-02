@@ -18,6 +18,9 @@ COPY src/db/init.sql ./dist/db/init.sql
 RUN mkdir -p /app/geojson
 COPY geojson/ /app/geojson/
 
+# Copy downloadable resource documents (served via /api/resources/*)
+COPY resources/ /app/resources/
+
 # Stage 2: Production
 FROM node:20-alpine
 
@@ -28,6 +31,7 @@ RUN npm install --omit=dev
 
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/geojson /app/geojson
+COPY --from=build /app/resources /app/resources
 
 EXPOSE 4000
 

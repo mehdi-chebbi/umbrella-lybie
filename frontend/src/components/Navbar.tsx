@@ -1,12 +1,16 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Lock } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { href: '/', label: 'Accueil' },
-  { href: '/a-propos', label: 'À Propos' },
-  { href: '/partenaires', label: 'Partenaires' },
-  { href: '/geoportail', label: 'Géoportail' },
+  { href: '/', label: 'Home' },
+  { href: '/ldn-in-libya', label: 'LDN in Libya' },
+  { href: '/aperçu', label: 'Aperçu' },
+  { href: '/geoportail', label: 'Geoportal' },
+  { href: '/dashboard', label: 'Dashboard' },
+  { href: '/success-stories', label: 'Success stories' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/admin/connexion', label: 'Connection' },
 ];
 
 interface NavbarProps {
@@ -107,39 +111,11 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
                 }`} />
               </button>
             ))}
-            <Link
-              to="/admin/connexion"
-              className={`font-mono text-[0.6875rem] font-medium uppercase tracking-[0.14em] flex items-center gap-1.5 transition-colors duration-300 ${
-                textDark
-                  ? 'text-steel hover:text-ink'
-                  : 'text-white/70 hover:text-white'
-              }`}
-            >
-              <Lock size={13} />
-              Admin
-            </Link>
+
           </div>
 
-          {/* CTA + Mobile Menu Button */}
-          <div className="flex items-center gap-4">
-            <a
-              href="#contact"
-              className={`hidden sm:inline-flex items-center font-display text-[0.8125rem] font-semibold px-5 py-2.5 rounded-lg transition-all duration-300 active:scale-[0.97] ${
-                isSolid
-                  ? 'bg-sand text-ink hover:bg-sand-light'
-                  : scrolled
-                    ? 'bg-ink text-white hover:bg-charcoal'
-                    : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'
-              }`}
-              onClick={(e) => {
-                e.preventDefault();
-                const el = document.getElementById('contact');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Nous écrire
-            </a>
-
+          {/* Mobile Menu Button */}
+          <div className="flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className={`md:hidden transition-colors duration-300 ${
@@ -171,14 +147,7 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
                 {link.label}
               </button>
             ))}
-            <Link
-              to="/admin/connexion"
-              onClick={() => setIsOpen(false)}
-              className="font-mono text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-white/70 hover:text-white transition-colors flex items-center gap-1.5"
-            >
-              <Lock size={13} />
-              Admin
-            </Link>
+
           </div>
         </div>
       </nav>
