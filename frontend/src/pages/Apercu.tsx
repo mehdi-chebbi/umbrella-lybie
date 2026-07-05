@@ -62,14 +62,8 @@ export default function Apercu() {
         <section className="relative overflow-hidden">
           <div className="grid lg:grid-cols-2">
             {/* Dark side */}
-            <div className="bg-ink text-white p-10 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden">
+            <div className="bg-ink text-white pt-24 pb-10 px-10 md:pt-32 md:pb-12 lg:pt-40 lg:pb-16 flex flex-col justify-end relative overflow-hidden">
               <div className="absolute -top-1/3 -right-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
-
-              <RevealBlock>
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-6">
-                  Geoportal
-                </p>
-              </RevealBlock>
 
               <RevealBlock delay="reveal-d1">
                 <h1 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold tracking-[-0.04em] leading-[1] text-white mb-8">
@@ -133,8 +127,8 @@ export default function Apercu() {
             <div className="bg-canvas flex items-center justify-center p-10 md:p-12 lg:p-16">
               <img
   src="/3_Geoportal/Image 1.png"
-  alt="Description"
-  className="w-full h-full object-cover"
+  alt="Geoportal preview"
+  className="w-full max-h-[28rem] object-contain rounded-2xl"
 />
             </div>
           </div>
@@ -143,15 +137,6 @@ export default function Apercu() {
         {/* ═══════ KEY FEATURES ═══════ */}
         <section className="relative bg-surface py-20 md:py-28 overflow-hidden">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
-            <RevealBlock>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-8 h-[2px] bg-sand" />
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                  Capabilities
-                </p>
-              </div>
-            </RevealBlock>
-
             <RevealBlock delay="reveal-d1">
               <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-12 max-w-[56ch]">
                 Key features and capabilities of the <span className="font-serif font-normal italic text-earth">Geoportal</span>
@@ -183,15 +168,6 @@ export default function Apercu() {
           <div className="absolute top-[30%] left-[-10%] w-[400px] h-[400px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
 
           <div className="relative max-w-[1200px] mx-auto px-6 lg:px-14">
-            <RevealBlock>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-8 h-[2px] bg-sand" />
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                  How it works
-                </p>
-              </div>
-            </RevealBlock>
-
             <RevealBlock delay="reveal-d1">
               <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] mb-4 max-w-[56ch]">
                 What you can do with the <span className="font-serif font-normal italic text-sand">Geoportal</span>

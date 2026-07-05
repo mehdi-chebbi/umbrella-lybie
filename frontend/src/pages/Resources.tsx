@@ -130,58 +130,27 @@ export default function Resources() {
       <main className="flex-1">
         {/* ═══════ HERO — Split Dark/Light ═══════ */}
         <section className="relative overflow-hidden">
-          <div className="grid lg:grid-cols-2">
-            {/* Dark side */}
-            <div className="bg-ink text-white p-10 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden">
-              <div className="absolute -top-1/3 -right-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
+          <div className="bg-ink text-white py-28 md:py-36 px-10 md:px-12 lg:px-16 flex flex-col items-center justify-center relative overflow-hidden text-center">
+            <div className="absolute -top-1/3 -left-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
+            <div className="absolute -bottom-1/3 -right-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
 
-              <RevealBlock>
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-6">
-                  Resources
-                </p>
-              </RevealBlock>
+            <RevealBlock delay="reveal-d1">
+              <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] text-white mb-8 max-w-[72ch]">
+                Reports, Studies, and Strategies on Land Degradation <span className="font-serif font-normal italic text-sand">Neutrality (LDN)</span> in Libya
+              </h1>
+            </RevealBlock>
 
-              <RevealBlock delay="reveal-d1">
-                <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] text-white mb-8">
-                  Reports, Studies, and Strategies on Land Degradation <span className="font-serif font-normal italic text-sand">Neutrality (LDN)</span> in Libya
-                </h1>
-              </RevealBlock>
-
-              <RevealBlock delay="reveal-d2">
-                <p className="text-base text-white/60 leading-[1.8] max-w-[44ch]">
-                  Access reports, studies, strategic documents, and knowledge resources related to Land Degradation Neutrality (LDN) in Libya. Download documents to deepen your understanding of land degradation, sustainable land management, ecosystem restoration, and national efforts to achieve LDN.
-                </p>
-              </RevealBlock>
-            </div>
-
-            {/* Light side — Image placeholder */}
-            <div className="bg-canvas flex items-center justify-center p-10 md:p-12 lg:p-16">
-              <RevealBlock delay="reveal-d2">
-                <div className="w-full h-80 md:h-[28rem] bg-ink/5 border border-wheat/50 rounded-2xl flex items-center justify-center gap-3">
-                  <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                    <Globe size={18} className="text-wheat" />
-                  </div>
-                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                    Image placeholder
-                  </span>
-                </div>
-              </RevealBlock>
-            </div>
+            <RevealBlock delay="reveal-d2">
+              <p className="text-base text-white/60 leading-[1.8] max-w-[72ch]">
+                Access reports, studies, strategic documents, and knowledge resources related to Land Degradation Neutrality (LDN) in Libya. Download documents to deepen your understanding of land degradation, sustainable land management, ecosystem restoration, and national efforts to achieve LDN.
+              </p>
+            </RevealBlock>
           </div>
         </section>
 
         {/* ═══════ DOCUMENTATION REPOSITORY — One Big Card ═══════ */}
         <section className="relative bg-surface py-20 md:py-28 overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
-            <RevealBlock>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-8 h-[2px] bg-sand" />
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                  Repository
-                </p>
-              </div>
-            </RevealBlock>
-
             <RevealBlock delay="reveal-d1">
               <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-4">
                 Documentation <span className="font-serif font-normal italic text-earth">repository</span>

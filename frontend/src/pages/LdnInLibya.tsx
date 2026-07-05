@@ -72,14 +72,8 @@ export default function LdnInLibya() {
         <section className="relative overflow-hidden">
           <div className="grid lg:grid-cols-2">
             {/* Dark side */}
-            <div className="bg-ink text-white p-10 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden">
+            <div className="bg-ink text-white pt-24 pb-10 px-10 md:pt-32 md:pb-12 lg:pt-40 lg:pb-16 flex flex-col justify-end relative overflow-hidden">
               <div className="absolute -top-1/3 -right-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
-
-              <RevealBlock>
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-6">
-                  Understanding LDN
-                </p>
-              </RevealBlock>
 
               <RevealBlock delay="reveal-d1">
                 <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] text-white mb-8">
@@ -134,12 +128,12 @@ export default function LdnInLibya() {
               </RevealBlock>
             </div>
 
-            {/* Light side — Image placeholder */}
-            <div className="bg-canvas flex items-center justify-center p-10 md:p-12 lg:p-16">
+            {/* Light side — Image 1 */}
+            <div className="bg-white flex items-center justify-center p-10 md:p-12 lg:p-16">
               <img
   src="/2_LDN in Libya/Image 1.png"
-  alt="Description"
-  className="w-full h-full object-cover"
+  alt="Land degradation in Libya overview"
+  className="w-full max-h-[28rem] object-contain"
 />
             </div>
           </div>
@@ -148,15 +142,6 @@ export default function LdnInLibya() {
         {/* ═══════ KEY FRAMEWORKS ═══════ */}
         <section className="relative bg-surface py-20 md:py-28 overflow-hidden">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
-            <RevealBlock>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-8 h-[2px] bg-sand" />
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                  Frameworks
-                </p>
-              </div>
-            </RevealBlock>
-
             <RevealBlock delay="reveal-d1">
               <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-8 max-w-[56ch]">
                 Key frameworks supporting Land Degradation Neutrality (LDN) in <span className="font-serif font-normal italic text-earth">Libya</span>
@@ -208,14 +193,7 @@ export default function LdnInLibya() {
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
             <div className="bg-canvas border border-wheat/50 rounded-2xl overflow-hidden">
               <div className="p-8 md:p-12 lg:p-16">
-                <RevealBlock>
-                  <div className="flex items-center gap-3 mb-8">
-                    <span className="w-8 h-[2px] bg-sand" />
-                    <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                      Box 3
-                    </p>
-                  </div>
-                </RevealBlock>
+                
 
                 <RevealBlock delay="reveal-d1">
                   <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-8">
@@ -270,14 +248,7 @@ export default function LdnInLibya() {
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
             <div className="bg-canvas border border-wheat/50 rounded-2xl overflow-hidden">
               <div className="p-8 md:p-12 lg:p-16">
-                <RevealBlock>
-                  <div className="flex items-center gap-3 mb-8">
-                    <span className="w-8 h-[2px] bg-sand" />
-                    <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                      Box 4
-                    </p>
-                  </div>
-                </RevealBlock>
+                
 
                 <RevealBlock delay="reveal-d1">
                   <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-8">
@@ -358,44 +329,27 @@ export default function LdnInLibya() {
 
         {/* ═══════ HOTSPOTS INTRO — Split Dark/Light ═══════ */}
         <section className="relative overflow-hidden">
-          <div className="grid lg:grid-cols-2">
-            {/* Dark side */}
-            <div className="bg-ink text-white p-10 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden">
-              <div className="absolute -top-1/3 -right-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
+          <div className="bg-ink text-white p-10 md:p-12 lg:p-16 relative overflow-hidden text-center">
+            <div className="absolute -top-1/3 -right-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
+            <div className="absolute -bottom-1/3 -left-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
 
-              <RevealBlock>
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-6">
-                  Spatial Analysis
-                </p>
-              </RevealBlock>
+            <RevealBlock delay="reveal-d1">
+              <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] text-white mb-8 mx-auto">
+                Land Degradation <span className="font-serif font-normal italic text-sand">Hotspots</span> in Libya
+              </h2>
+            </RevealBlock>
 
-              <RevealBlock delay="reveal-d1">
-                <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] text-white mb-8">
-                  Land Degradation <span className="font-serif font-normal italic text-sand">Hotspots</span> in Libya
-                </h2>
-              </RevealBlock>
+            <RevealBlock delay="reveal-d2">
+              <p className="text-base text-white/60 leading-[1.8] max-w-[72ch] mx-auto">
+                Land degradation in Libya is concentrated in areas where natural resource pressures, water scarcity, desertification, and human activities converge. Although approximately 90-95% of Libya is classified as arid or hyper-arid, degradation is particularly severe in the country's productive coastal belt, oasis systems, rangelands, and mountainous regions.
+              </p>
+            </RevealBlock>
 
-              <RevealBlock delay="reveal-d2">
-                <p className="text-base text-white/60 leading-[1.8] max-w-[44ch]">
-                  Land degradation in Libya is concentrated in areas where natural resource pressures, water scarcity, desertification, and human activities converge. Although approximately 90-95% of Libya is classified as arid or hyper-arid, degradation is particularly severe in the country's productive coastal belt, oasis systems, rangelands, and mountainous regions.
-                </p>
-              </RevealBlock>
-
-              <RevealBlock delay="reveal-d3">
-                <p className="text-base text-white/60 leading-[1.8] max-w-[44ch] mt-6">
-                  These hotspots are characterized by declining vegetation cover, soil erosion, salinization, groundwater depletion, and increasing vulnerability to drought and climate change.
-                </p>
-              </RevealBlock>
-            </div>
-
-            {/* Light side — Image placeholder */}
-            <div className="bg-canvas flex items-center justify-center p-10 md:p-12 lg:p-16">
-              <img
-  src="/2_LDN in Libya/Image 4.png"
-  alt="Description"
-  className="w-full h-full object-cover"
-/>
-            </div>
+            <RevealBlock delay="reveal-d3">
+              <p className="text-base text-white/60 leading-[1.8] max-w-[72ch] mt-6 mx-auto">
+                These hotspots are characterized by declining vegetation cover, soil erosion, salinization, groundwater depletion, and increasing vulnerability to drought and climate change.
+              </p>
+            </RevealBlock>
           </div>
         </section>
 
@@ -404,14 +358,7 @@ export default function LdnInLibya() {
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
             <div className="bg-canvas border border-wheat/50 rounded-2xl overflow-hidden">
               <div className="p-8 md:p-12 lg:p-16">
-                <RevealBlock>
-                  <div className="flex items-center gap-3 mb-8">
-                    <span className="w-8 h-[2px] bg-sand" />
-                    <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                      Box 4
-                    </p>
-                  </div>
-                </RevealBlock>
+                
 
                 <RevealBlock delay="reveal-d1">
                   <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-12">
@@ -497,15 +444,6 @@ export default function LdnInLibya() {
           <div className="absolute bottom-0 right-[-10%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
 
           <div className="relative max-w-[1200px] mx-auto px-6 lg:px-14">
-            <RevealBlock>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-8 h-[2px] bg-sand" />
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                  Progress
-                </p>
-              </div>
-            </RevealBlock>
-
             <RevealBlock delay="reveal-d1">
               <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] mb-8 max-w-[56ch]">
                 Achievements and accomplishments in the fight against land <span className="font-serif font-normal italic text-sand">degradation</span>

@@ -302,13 +302,8 @@ export default function Home() {
 
         <div className="relative max-w-[1200px] mx-auto px-6 lg:px-14">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
-            {/* Left column — label */}
+            {/* Left column */}
             <div className="lg:col-span-4">
-              <RevealBlock>
-                <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-4">
-                  About the Project
-                </p>
-              </RevealBlock>
               <RevealBlock delay="reveal-d1">
                 <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] text-ink">
                   Strengthening <span className="font-serif font-normal italic text-earth">LDN</span> in Libya
@@ -364,14 +359,7 @@ export default function Home() {
         <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
           <div className="bg-canvas border border-wheat/50 rounded-2xl overflow-hidden">
             <div className="p-8 md:p-12 lg:p-16">
-              <RevealBlock>
-                <div className="flex items-center gap-3 mb-8">
-                  <span className="w-8 h-[2px] bg-sand" />
-                  <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                    Box 1
-                  </p>
-                </div>
-              </RevealBlock>
+              
 
               <RevealBlock delay="reveal-d1">
                 <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-8">
@@ -392,12 +380,11 @@ export default function Home() {
               </RevealBlock>
             </div>
 
-            {/* Image placeholder */}
             <img
-  src="/1_Home/Image 1.png"
-  alt="Description"
-  className="w-full h-full object-cover"
-/>
+              src="/1_Home/Image 1.png"
+              alt="Libya UNCCD engagement overview"
+              className="w-full max-h-[28rem] object-contain rounded-b-2xl"
+            />
           </div>
         </div>
       </section>
@@ -407,14 +394,7 @@ export default function Home() {
         <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
           <div className="bg-canvas border border-wheat/50 rounded-2xl overflow-hidden">
             <div className="p-8 md:p-12 lg:p-16">
-              <RevealBlock>
-                <div className="flex items-center gap-3 mb-8">
-                  <span className="w-8 h-[2px] bg-sand" />
-                  <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                    Box 2
-                  </p>
-                </div>
-              </RevealBlock>
+              
 
               <RevealBlock delay="reveal-d1">
                 <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-8">
@@ -512,12 +492,6 @@ export default function Home() {
           {/* Dark side — visual panel */}
           <div className="bg-ink text-white p-10 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden">
             <div className="absolute -bottom-1/3 -left-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
-
-            <RevealBlock>
-              <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-6">
-                National LDN Platform — Libya
-              </p>
-            </RevealBlock>
 
             <RevealBlock delay="reveal-d1">
               <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-[-0.04em] leading-[0.9] text-white mb-8">
@@ -618,22 +592,14 @@ export default function Home() {
         <div className="absolute top-[20%] left-[-10%] w-[400px] h-[400px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
 
         <div className="relative max-w-[1200px] mx-auto px-6 lg:px-14">
-          {/* Image placeholder */}
-           <img
-  src="/1_Home/Image 3.png"
-  alt="Description"
-  className="w-full h-full object-cover"
-/>
+          <div className="bg-canvas rounded-2xl p-3 mb-10 mx-auto w-fit">
+            <img
+              src="/1_Home/Image 3.png"
+              alt="Umbrella Project in Libya"
+              className="max-h-[28rem] w-auto object-contain"
+            />
+          </div>
           {/* Heading */}
-          <RevealBlock>
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-8 h-[2px] bg-sand" />
-              <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                The Umbrella Project
-              </p>
-            </div>
-          </RevealBlock>
-
           <RevealBlock delay="reveal-d1">
             <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] mb-12">
               The Umbrella project in <span className="font-serif font-normal italic text-sand">Libya</span>
@@ -759,12 +725,13 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Image placeholder */}
+        <div className="bg-canvas rounded-2xl p-3 mt-10 mx-auto w-fit">
          <img
-  src="/1_Home/Image 4.png"
-  alt="Description"
-  className="w-full h-full object-cover"
-/>
+              src="/1_Home/Image 4.png"
+              alt="Description"
+              className="max-h-[28rem] w-auto object-contain"
+            />
+          </div>
       </section>
 
       <Footer />

@@ -100,7 +100,7 @@ export default function Dashboard() {
 
       <main className="flex-1">
         {/* ═══════ TAB BAR ═══════ */}
-        <section className="bg-surface border-b border-wheat/50">
+        <section className="bg-surface border-b border-wheat/50 pt-20">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
             <div className="flex gap-0">
               <button
@@ -133,12 +133,6 @@ export default function Dashboard() {
                 {/* Dark side */}
                 <div className="bg-ink text-white p-10 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden">
                   <div className="absolute -top-1/3 -right-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
-
-                  <RevealBlock>
-                    <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-6">
-                      LDN Dashboard in Libya
-                    </p>
-                  </RevealBlock>
 
                   <RevealBlock delay="reveal-d1">
                     <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] text-white mb-4">
@@ -226,14 +220,7 @@ export default function Dashboard() {
               <div className="max-w-[1200px] mx-auto px-6 lg:px-14">
                 <div className="bg-canvas border border-wheat/50 rounded-2xl overflow-hidden">
                   <div className="p-8 md:p-12 lg:p-16">
-                    <RevealBlock>
-                      <div className="flex items-center gap-3 mb-8">
-                        <span className="w-8 h-[2px] bg-sand" />
-                        <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand">
-                          Box 5
-                        </p>
-                      </div>
-                    </RevealBlock>
+                    
 
                     <RevealBlock delay="reveal-d1">
                       <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-[1.2] text-ink mb-4">
@@ -279,19 +266,7 @@ export default function Dashboard() {
                     </div>
                   </div>
 
-                  {/* Image placeholder */}
-                  <RevealBlock delay="reveal-d4">
-                    <div className="relative h-56 md:h-72 lg:h-80 bg-ink/5 border-t border-wheat/30">
-                      <div className="absolute inset-0 flex items-center justify-center gap-3">
-                        <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                          <Globe size={18} className="text-wheat" />
-                        </div>
-                        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                          Image placeholder
-                        </span>
-                      </div>
-                    </div>
-                  </RevealBlock>
+                  
                 </div>
 
                 {/* Closing statement */}
@@ -313,12 +288,6 @@ export default function Dashboard() {
                 {/* Dark side */}
                 <div className="bg-ink text-white p-10 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden">
                   <div className="absolute -top-1/3 -right-[20%] w-[500px] h-[500px] rounded-full bg-radial from-sand/[0.06] to-transparent pointer-events-none" />
-
-                  <RevealBlock>
-                    <p className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-sand mb-6">
-                      PRAIS Dashboard for Libya
-                    </p>
-                  </RevealBlock>
 
                   <RevealBlock delay="reveal-d1">
                     <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.15] text-white mb-8">
