@@ -114,16 +114,11 @@ export default function SuccessStories() {
 
             {/* Light side — Image placeholder */}
             <div className="bg-canvas flex items-center justify-center p-10 md:p-12 lg:p-16">
-              <RevealBlock delay="reveal-d2">
-                <div className="w-full h-80 md:h-[28rem] bg-ink/5 border border-wheat/50 rounded-2xl flex items-center justify-center gap-3">
-                  <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                    <Globe size={18} className="text-wheat" />
-                  </div>
-                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                    Image placeholder
-                  </span>
-                </div>
-              </RevealBlock>
+             <img
+  src="/5_Success stories/Image 1.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
             </div>
           </div>
         </section>

@@ -136,16 +136,11 @@ export default function LdnInLibya() {
 
             {/* Light side — Image placeholder */}
             <div className="bg-canvas flex items-center justify-center p-10 md:p-12 lg:p-16">
-              <RevealBlock delay="reveal-d2">
-                <div className="w-full h-80 md:h-[28rem] bg-ink/5 border border-wheat/50 rounded-2xl flex items-center justify-center gap-3">
-                  <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                    <Globe size={18} className="text-wheat" />
-                  </div>
-                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                    Image placeholder
-                  </span>
-                </div>
-              </RevealBlock>
+              <img
+  src="/2_LDN in Libya/Image 1.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
             </div>
           </div>
         </section>
@@ -261,18 +256,11 @@ export default function LdnInLibya() {
               </div>
 
               {/* Image placeholder inside box */}
-              <RevealBlock delay="reveal-d4">
-                <div className="relative h-56 md:h-72 lg:h-80 bg-ink/5 border-t border-wheat/30">
-                  <div className="absolute inset-0 flex items-center justify-center gap-3">
-                    <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                      <Globe size={18} className="text-wheat" />
-                    </div>
-                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                      Image placeholder
-                    </span>
-                  </div>
-                </div>
-              </RevealBlock>
+              <img
+  src="/2_LDN in Libya/Image 2.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
             </div>
           </div>
         </section>
@@ -359,18 +347,11 @@ export default function LdnInLibya() {
               </div>
 
               {/* Image placeholder inside box */}
-              <RevealBlock delay="reveal-d4">
-                <div className="relative h-56 md:h-72 lg:h-80 bg-ink/5 border-t border-wheat/30">
-                  <div className="absolute inset-0 flex items-center justify-center gap-3">
-                    <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                      <Globe size={18} className="text-wheat" />
-                    </div>
-                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                      Image placeholder
-                    </span>
-                  </div>
-                </div>
-              </RevealBlock>
+              <img
+  src="/2_LDN in Libya/Image 3.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
             </div>
           </div>
         </section>
@@ -409,16 +390,11 @@ export default function LdnInLibya() {
 
             {/* Light side — Image placeholder */}
             <div className="bg-canvas flex items-center justify-center p-10 md:p-12 lg:p-16">
-              <RevealBlock delay="reveal-d2">
-                <div className="w-full h-80 md:h-[28rem] bg-ink/5 border border-wheat/50 rounded-2xl flex items-center justify-center gap-3">
-                  <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                    <Globe size={18} className="text-wheat" />
-                  </div>
-                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                    Image placeholder
-                  </span>
-                </div>
-              </RevealBlock>
+              <img
+  src="/2_LDN in Libya/Image 4.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
             </div>
           </div>
         </section>
@@ -500,18 +476,11 @@ export default function LdnInLibya() {
               </div>
 
               {/* Image placeholder inside box */}
-              <RevealBlock delay="reveal-d3">
-                <div className="relative h-56 md:h-72 lg:h-80 bg-ink/5 border-t border-wheat/30">
-                  <div className="absolute inset-0 flex items-center justify-center gap-3">
-                    <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                      <Globe size={18} className="text-wheat" />
-                    </div>
-                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                      Image placeholder
-                    </span>
-                  </div>
-                </div>
-              </RevealBlock>
+             <img
+  src="/2_LDN in Libya/Image 4.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
 
               {/* Caption */}
               <RevealBlock delay="reveal-d4">

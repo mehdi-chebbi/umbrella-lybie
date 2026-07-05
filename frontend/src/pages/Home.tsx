@@ -393,18 +393,11 @@ export default function Home() {
             </div>
 
             {/* Image placeholder */}
-            <RevealBlock delay="reveal-d4">
-              <div className="relative h-56 md:h-72 lg:h-80 bg-ink/5 border-t border-wheat/30">
-                <div className="absolute inset-0 flex items-center justify-center gap-3">
-                  <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                    <Globe size={18} className="text-wheat" />
-                  </div>
-                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                    Image placeholder
-                  </span>
-                </div>
-              </div>
-            </RevealBlock>
+            <img
+  src="/1_Home/Image 1.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
           </div>
         </div>
       </section>
@@ -503,18 +496,12 @@ export default function Home() {
             </div>
 
             {/* Image placeholder */}
-            <RevealBlock delay="reveal-d4">
-              <div className="relative h-56 md:h-72 lg:h-80 bg-ink/5 border-t border-wheat/30">
-                <div className="absolute inset-0 flex items-center justify-center gap-3">
-                  <div className="w-10 h-10 rounded-full border-2 border-dashed border-wheat/60 flex items-center justify-center">
-                    <Globe size={18} className="text-wheat" />
-                  </div>
-                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-wheat">
-                    Image placeholder
-                  </span>
-                </div>
-              </div>
-            </RevealBlock>
+              <img
+  src="/1_Home/Image 2.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
+          
           </div>
         </div>
       </section>
@@ -632,19 +619,11 @@ export default function Home() {
 
         <div className="relative max-w-[1200px] mx-auto px-6 lg:px-14">
           {/* Image placeholder */}
-          <RevealBlock>
-            <div className="relative h-56 md:h-72 lg:h-80 bg-white/[0.03] border border-white/[0.06] rounded-2xl mb-16">
-              <div className="absolute inset-0 flex items-center justify-center gap-3">
-                <div className="w-10 h-10 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center">
-                  <Globe size={18} className="text-white/30" />
-                </div>
-                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/30">
-                  Image placeholder
-                </span>
-              </div>
-            </div>
-          </RevealBlock>
-
+           <img
+  src="/1_Home/Image 3.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
           {/* Heading */}
           <RevealBlock>
             <div className="flex items-center gap-3 mb-6">
@@ -781,18 +760,11 @@ export default function Home() {
         </div>
 
         {/* Image placeholder */}
-        <RevealBlock>
-          <div className="relative h-56 md:h-72 lg:h-80 bg-white/[0.03] border border-white/[0.06] rounded-2xl mt-16">
-            <div className="absolute inset-0 flex items-center justify-center gap-3">
-              <div className="w-10 h-10 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center">
-                <Globe size={18} className="text-white/30" />
-              </div>
-              <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/30">
-                Image placeholder
-              </span>
-            </div>
-          </div>
-        </RevealBlock>
+         <img
+  src="/1_Home/Image 4.png"
+  alt="Description"
+  className="w-full h-full object-cover"
+/>
       </section>
 
       <Footer />
