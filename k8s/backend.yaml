@@ -1,0 +1,56 @@
+# ─── Deployment ─────────────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: lyb-umb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      nodeName: worker-04
+      initContainers:
+        - name: wait-for-db
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - until nc -z db 5432; do echo waiting for db; sleep 2; done;
+        - name: wait-for-geoserver
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - until nc -z geoserver 8080; do echo waiting for geoserver; sleep 5; done;
+      containers:
+        - name: backend
+          image: mehdino123/umb-tun-back:latest14
+          ports:
+            - containerPort: 4000
+          envFrom:
+            - configMapRef:
+                name: umbrella-config
+          # No volume mounts needed:
+          # - GeoJSON files are baked into the image at /app/geojson (GEOJSON_DIR)
+          # - Source tiffs live in the geoserver-data PVC (read by clip-service, not backend)
+          # - Backend only forwards file_path strings to clip-service; it never opens rasters
+
+---
+# ─── Service ────────────────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: lyb-umb
+spec:
+  selector:
+    app: backend
+  ports:
+    - port: 4000
+      targetPort: 4000

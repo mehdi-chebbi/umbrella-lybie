@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════
+   UMBRELLA LIBYE — Taste Skill Design System
+   Variance: 9 | Motion: 7 | Density: 5
+   Accent: Desert Amber #C2956A
+═══════════════════════════════════════════════════ */
+
+::selection { background-color: #C2956A; color: #fff; }
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── leaflet-side-by-side: hide the dark slider track ──
+   The plugin sets `background: rgba(0,0,0,0.25)` on the range input and
+   hides the track for Firefox/IE but not for Webkit. On a warm satellite
+   basemap this renders as a brownish horizontal line across the map when
+   dragging the divider. Force the track invisible in all browsers. */
+.leaflet-sbs-range { background: transparent !important; }
+.leaflet-sbs-range::-webkit-slider-runnable-track { background: transparent; height: 0; }
+.leaflet-sbs-range::-moz-range-track { background: transparent; opacity: 0; }
+.leaflet-sbs-range::-ms-track { background: transparent; opacity: 0; }
+
+/* ── Noise Overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(6px);
+  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+              filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* ── Stagger Delays ── */
+.reveal-d1 { transition-delay: 80ms; }
+.reveal-d2 { transition-delay: 160ms; }
+.reveal-d3 { transition-delay: 240ms; }
+.reveal-d4 { transition-delay: 320ms; }
+.reveal-d5 { transition-delay: 400ms; }
+.reveal-d6 { transition-delay: 480ms; }
+.reveal-d7 { transition-delay: 560ms; }
+
+/* ── Keyframe Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+
+/* ── Nav blend mode for hero overlay ── */
+.nav-blend { mix-blend-mode: difference; }
+
+/* ── Image hover ── */
+.img-reveal {
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), filter 500ms ease;
+}
+.img-reveal:hover {
+  transform: scale(1.05);
+}
+
+/* ── Text stroke ── */
+.text-stroke {
+  -webkit-text-stroke: 1.5px #1C1917;
+  color: transparent;
+}
+
+/* ── Form focus ── */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #C2956A;
+  box-shadow: 0 0 0 3px rgba(194, 149, 106, 0.10);
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #1C1917;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 0.75rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  z-index: 9999;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 20px 40px -15px rgba(28, 25, 23, 0.15);
+}
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Paper texture (About / Partners pages) ── */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ── Gallery/Masonry (kept for compatibility) ── */
+.gallery-item { opacity: 0; }
+.gallery-item.visible { animation: fadeUp 0.7s ease-out forwards; }
+.lightbox-open { overflow: hidden; }
+
+.masonry-grid {
+  columns: 1;
+  column-gap: 1rem;
+}
+@media (min-width: 768px) {
+  .masonry-grid { columns: 2; }
+}
+@media (min-width: 1024px) {
+  .masonry-grid { columns: 3; }
+}
+.masonry-grid .gallery-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+/* ── Section Eyebrow ── */
+.section-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #C2956A;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: #C2956A;
+}
+
+/* ── Resources file list scrollbar ── */
+.resources-scroll::-webkit-scrollbar { width: 5px; }
+.resources-scroll::-webkit-scrollbar-track { background: transparent; }
+.resources-scroll::-webkit-scrollbar-thumb { background: rgba(194,149,106,0.25); border-radius: 4px; }
+.resources-scroll::-webkit-scrollbar-thumb:hover { background: rgba(194,149,106,0.45); }
+.resources-scroll { scrollbar-width: thin; scrollbar-color: rgba(194,149,106,0.25) transparent; }
+
+/* ── Geoportail sidebar scrollbar ── */
+.geo-sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.geo-sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.geo-sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+.geo-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ── Leaflet zoom offset ── */
+.leaflet-top.leaflet-right { margin-top: 72px; }
