@@ -133,30 +133,47 @@ router.put('/:id', adminOnly, async (req: Request, res: Response): Promise<void>
       return;
     }
 
-    if (role) {
+    if ('role' in req.body && req.body.role) {
       const validRoles = ['admin', 'editor', 'viewer'];
-      if (!validRoles.includes(role)) {
+      if (!validRoles.includes(req.body.role)) {
         res.status(400).json({ error: `Rôle invalide. Valeurs autorisées : ${validRoles.join(', ')}` });
         return;
       }
     }
 
+    // Dynamic SET clause — only include fields actually sent in the body
+    const setClauses: string[] = [];
+    const values: unknown[] = [];
+    let paramIndex = 1;
+
+    const updatableFields: Record<string, (v: any) => unknown> = {
+      email: (v) => v ?? null,
+      full_name: (v) => v ?? null,
+      role: (v) => v,
+      active: (v) => v,
+    };
+
+    for (const [field, transform] of Object.entries(updatableFields)) {
+      if (field in req.body) {
+        setClauses.push(`${field} = $${paramIndex++}`);
+        values.push(transform(req.body[field]));
+      }
+    }
+
+    if (setClauses.length === 0) {
+      res.status(400).json({ error: 'Aucun champ à mettre à jour' });
+      return;
+    }
+
+    setClauses.push(`updated_at = CURRENT_TIMESTAMP`);
+    values.push(id);
+
     const result = await query(
       `UPDATE users
-       SET email = COALESCE($1, email),
-           full_name = COALESCE($2, full_name),
-           role = COALESCE($3, role),
-           active = COALESCE($4, active),
-           updated_at = CURRENT_TIMESTAMP
-       WHERE id = $5
+       SET ${setClauses.join(', ')}
+       WHERE id = $${paramIndex}
        RETURNING id, username, email, full_name, role, active, created_at, updated_at`,
-      [
-        email !== undefined ? email : null,
-        full_name !== undefined ? full_name : null,
-        role !== undefined ? role : null,
-        active !== undefined ? active : null,
-        id,
-      ]
+      values
     );
 
     res.json({ user: result.rows[0] });

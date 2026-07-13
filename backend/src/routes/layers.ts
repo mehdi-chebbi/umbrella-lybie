@@ -157,30 +157,65 @@ router.put('/:id', adminOnly, async (req: Request, res: Response): Promise<void>
       }
     }
 
+    // Dynamic SET clause — only include fields actually sent in the body
+    const setClauses: string[] = [];
+    const values: unknown[] = [];
+    let paramIndex = 1;
+
+    if ('geoserver_name' in req.body) {
+      setClauses.push(`geoserver_name = $${paramIndex++}`);
+      values.push(geoserver_name);
+    }
+
+    if ('display_name' in req.body) {
+      setClauses.push(`display_name = $${paramIndex++}`);
+      values.push(display_name ?? null);
+    }
+
+    if ('group_id' in req.body) {
+      setClauses.push(`group_id = $${paramIndex++}`);
+      values.push(group_id ?? null);
+    }
+
+    if ('file_path' in req.body) {
+      setClauses.push(`file_path = $${paramIndex++}`);
+      values.push(file_path ?? null);
+    }
+
+    if ('class_labels' in req.body) {
+      setClauses.push(`class_labels = $${paramIndex++}`);
+      values.push(class_labels ? JSON.stringify(class_labels) : null);
+    }
+
+    if ('legend' in req.body) {
+      setClauses.push(`legend = $${paramIndex++}`);
+      values.push(legend ? JSON.stringify(legend) : null);
+    }
+
+    if ('is_active' in req.body) {
+      setClauses.push(`is_active = $${paramIndex++}`);
+      values.push(is_active);
+    }
+
+    if ('sort_order' in req.body) {
+      setClauses.push(`sort_order = $${paramIndex++}`);
+      values.push(sort_order ?? 0);
+    }
+
+    if (setClauses.length === 0) {
+      res.status(400).json({ error: 'Aucun champ à mettre à jour' });
+      return;
+    }
+
+    setClauses.push(`updated_at = CURRENT_TIMESTAMP`);
+    values.push(layerId);
+
     const result = await query(
       `UPDATE layers
-       SET geoserver_name = COALESCE($1, geoserver_name),
-           display_name = COALESCE($2, display_name),
-           group_id = CASE WHEN $3::integer IS NULL THEN NULL ELSE COALESCE($3, group_id) END,
-           file_path = COALESCE($4, file_path),
-           class_labels = COALESCE($5, class_labels),
-           legend = COALESCE($6, legend),
-           is_active = COALESCE($7, is_active),
-           sort_order = COALESCE($8, sort_order),
-           updated_at = CURRENT_TIMESTAMP
-       WHERE id = $9
+       SET ${setClauses.join(', ')}
+       WHERE id = $${paramIndex}
        RETURNING *`,
-      [
-        geoserver_name,
-        display_name,
-        group_id === null ? null : (group_id || undefined),
-        file_path,
-        class_labels ? JSON.stringify(class_labels) : undefined,
-        legend ? JSON.stringify(legend) : undefined,
-        is_active,
-        sort_order,
-        layerId
-      ]
+      values
     );
 
     res.json({

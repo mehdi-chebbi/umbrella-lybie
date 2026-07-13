@@ -203,17 +203,50 @@ router.put('/:id', adminOnly, async (req: Request, res: Response): Promise<void>
       }
     }
 
+    // Dynamic SET clause — only include fields actually sent in the body
+    const setClauses: string[] = [];
+    const values: unknown[] = [];
+    let paramIndex = 1;
+
+    if ('name' in req.body) {
+      setClauses.push(`name = $${paramIndex++}`);
+      values.push(name);
+    }
+
+    if ('parent_id' in req.body) {
+      setClauses.push(`parent_id = $${paramIndex++}`);
+      values.push(parent_id ?? null);
+    }
+
+    if ('description' in req.body) {
+      setClauses.push(`description = $${paramIndex++}`);
+      values.push(description ?? null);
+    }
+
+    if ('legend' in req.body) {
+      setClauses.push(`legend = $${paramIndex++}`);
+      values.push(legend ? JSON.stringify(legend) : null);
+    }
+
+    if ('sort_order' in req.body) {
+      setClauses.push(`sort_order = $${paramIndex++}`);
+      values.push(sort_order ?? 0);
+    }
+
+    if (setClauses.length === 0) {
+      res.status(400).json({ error: 'Aucun champ à mettre à jour' });
+      return;
+    }
+
+    setClauses.push(`updated_at = CURRENT_TIMESTAMP`);
+    values.push(groupId);
+
     const result = await query(
       `UPDATE layer_groups
-       SET name = COALESCE($1, name),
-           parent_id = CASE WHEN $2::integer IS NULL THEN NULL ELSE COALESCE($2, parent_id) END,
-           description = COALESCE($3, description),
-           legend = COALESCE($4, legend),
-           sort_order = COALESCE($5, sort_order),
-           updated_at = CURRENT_TIMESTAMP
-       WHERE id = $6
+       SET ${setClauses.join(', ')}
+       WHERE id = $${paramIndex}
        RETURNING *`,
-      [name, parent_id === null ? null : (parent_id || undefined), description, legend ? JSON.stringify(legend) : undefined, sort_order, groupId]
+      values
     );
 
     res.json({
