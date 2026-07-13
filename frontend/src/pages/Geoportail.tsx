@@ -113,6 +113,8 @@ export default function Geoportail() {
   const [showComparePicker, setShowComparePicker] = useState(false);
   const [leftLayerId, setLeftLayerId] = useState<number | null>(null);
   const [rightLayerId, setRightLayerId] = useState<number | null>(null);
+  const [compareClips, setCompareClips] = useState<{ country: string; leftClippedName: string | null; rightClippedName: string | null; bbox: [number, number, number, number] | null }[]>([]);
+  const [compareSelectedCountry, setCompareSelectedCountry] = useState<string | null>(null);
 
   // Export state
   const [isExporting, setIsExporting] = useState(false);
@@ -258,7 +260,70 @@ export default function Geoportail() {
     setIsCompareMode(false);
     setLeftLayerId(null);
     setRightLayerId(null);
+    setCompareClips([]);
+    setCompareSelectedCountry(null);
   }, []);
+
+  /* Select a city in compare mode — zoom + swap both WMS to clipped */
+  const handleCompareClipSelect = useCallback((country: string | null) => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const leftL = [...ungroupedLayers, ...getAllLayers(groups)].find(l => l.id === leftLayerId);
+    const rightL = [...ungroupedLayers, ...getAllLayers(groups)].find(l => l.id === rightLayerId);
+    if (!leftL || !rightL) return;
+
+    // Destroy side-by-side
+    if (compareControlRef.current) { compareControlRef.current.remove(); compareControlRef.current = null; }
+    if (compareLeftLayerRef.current) { map.removeLayer(compareLeftLayerRef.current); compareLeftLayerRef.current = null; }
+    if (compareRightLayerRef.current) { map.removeLayer(compareRightLayerRef.current); compareRightLayerRef.current = null; }
+
+    // Remove borders
+    if (cityBorderRef.current) { map.removeLayer(cityBorderRef.current); cityBorderRef.current = null; }
+    if (libyaBorderRef.current) { map.removeLayer(libyaBorderRef.current); libyaBorderRef.current = null; }
+
+    if (country) {
+      const clip = compareClips.find(c => c.country === country);
+      if (clip) {
+        // Use clipped name if available, fall back to full layer name
+        const leftName = clip.leftClippedName ?? leftL.layerName;
+        const rightName = clip.rightClippedName ?? rightL.layerName;
+        const leftWMS = L.tileLayer.wms(leftL.wmsUrl, { layers: leftName, format: 'image/png', transparent: true, crossOrigin: 'anonymous' }).addTo(map);
+        const rightWMS = L.tileLayer.wms(rightL.wmsUrl, { layers: rightName, format: 'image/png', transparent: true, crossOrigin: 'anonymous' }).addTo(map);
+        compareLeftLayerRef.current = leftWMS;
+        compareRightLayerRef.current = rightWMS;
+        compareControlRef.current = L.control.sideBySide(leftWMS, rightWMS).addTo(map);
+
+        if (clip.bbox) {
+          const [west, south, east, north] = clip.bbox;
+          map.fitBounds([[south, west], [north, east]], { padding: [30, 30] });
+        }
+
+        api.get(`/clip/geojson/${country}.geojson`)
+          .then(res => {
+            const border = L.geoJSON(res.data, { style: { color: '#3B82F6', weight: 2.5, fillOpacity: 0 } }).addTo(map);
+            cityBorderRef.current = border;
+          })
+          .catch(() => {});
+      }
+    } else {
+      // Back to full Libya
+      const leftWMS = L.tileLayer.wms(leftL.wmsUrl, { layers: leftL.layerName, format: 'image/png', transparent: true, crossOrigin: 'anonymous' }).addTo(map);
+      const rightWMS = L.tileLayer.wms(rightL.wmsUrl, { layers: rightL.layerName, format: 'image/png', transparent: true, crossOrigin: 'anonymous' }).addTo(map);
+      compareLeftLayerRef.current = leftWMS;
+      compareRightLayerRef.current = rightWMS;
+      compareControlRef.current = L.control.sideBySide(leftWMS, rightWMS).addTo(map);
+
+      api.get('/clip/geojson/Libya.geojson')
+        .then(res => {
+          const border = L.geoJSON(res.data, { style: { color: '#3B82F6', weight: 3, fillOpacity: 0 } }).addTo(map);
+          libyaBorderRef.current = border;
+        })
+        .catch(() => {});
+    }
+
+    setCompareSelectedCountry(country);
+  }, [leftLayerId, rightLayerId, compareClips, groups, ungroupedLayers]);
 
   /* Start compare mode with two layers side by side */
   const startCompare = useCallback(() => {
@@ -303,7 +368,40 @@ export default function Geoportail() {
 
     setIsCompareMode(true);
     setShowComparePicker(false);
+    setCompareClips([]);
+    setCompareSelectedCountry(null);
   }, [leftLayerId, rightLayerId, groups, ungroupedLayers]);
+
+  /* Fetch compare clips when compare mode activates */
+  useEffect(() => {
+    if (!isCompareMode || !leftLayerId || !rightLayerId) return;
+    let cancelled = false;
+    setCompareClips([]);
+    setCompareSelectedCountry(null);
+
+    Promise.all([
+      api.get(`/clip/layer/${leftLayerId}/clips`).catch(() => null),
+      api.get(`/clip/layer/${rightLayerId}/clips`).catch(() => null),
+    ]).then(([leftRes, rightRes]) => {
+      if (cancelled) return;
+      const leftClips: ClipInfo[] = leftRes?.data?.clips || [];
+      const rightClips: ClipInfo[] = rightRes?.data?.clips || [];
+
+      const union: { country: string; leftClippedName: string | null; rightClippedName: string | null; bbox: [number, number, number, number] | null }[] = [];
+      for (const lc of leftClips) {
+        const rc = rightClips.find(r => r.country === lc.country);
+        union.push({ country: lc.country, leftClippedName: lc.clippedLayerName, rightClippedName: rc ? rc.clippedLayerName : null, bbox: lc.bbox });
+      }
+      for (const rc of rightClips) {
+        if (!union.find(u => u.country === rc.country)) {
+          union.push({ country: rc.country, leftClippedName: null, rightClippedName: rc.clippedLayerName, bbox: rc.bbox });
+        }
+      }
+      setCompareClips(union);
+    });
+
+    return () => { cancelled = true; };
+  }, [isCompareMode, leftLayerId, rightLayerId]);
 
   /* Select a layer */
   const selectLayer = useCallback((layer: LayerDef) => {
@@ -764,17 +862,16 @@ export default function Geoportail() {
           </div>
         )}
 
-        {/* ─── Compare + Export buttons (top center) ─── */}
+        {/* ─── Compare + Export buttons (top center, hidden in compare mode) ─── */}
+        {!isCompareMode && (
         <div className="absolute top-20 left-1/2 -translate-x-1/2 z-[997] flex items-center gap-2">
-          {!isCompareMode && (
-            <button
-              onClick={() => setShowComparePicker(true)}
-              className="bg-ink hover:bg-ink/90 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-2xl border border-white/10 flex items-center gap-2 transition"
-            >
-              <span className="text-lg leading-none">⇔</span>
-              Compare
-            </button>
-          )}
+          <button
+            onClick={() => setShowComparePicker(true)}
+            className="bg-ink hover:bg-ink/90 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-2xl border border-white/10 flex items-center gap-2 transition"
+          >
+            <span className="text-lg leading-none">⇔</span>
+            Compare
+          </button>
 
           {/* Export dropdown */}
           <div className="relative" ref={exportMenuRef}>
@@ -824,27 +921,50 @@ export default function Geoportail() {
             )}
           </div>
         </div>
+        )}
 
         {isCompareMode && (
-          <div className="absolute top-32 left-1/2 -translate-x-1/2 z-[1000] bg-ink text-white text-sm font-medium px-4 py-2 rounded-xl shadow-2xl border border-white/10 flex items-center gap-4 max-w-[90vw]">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="text-white/40 text-xs shrink-0">G:</span>
-              <span className="break-words truncate">{leftLayer?.name || '—'}</span>
+          <div className="absolute top-32 left-1/2 -translate-x-1/2 z-[1000] flex flex-col items-center gap-2">
+            {/* Layer names bar */}
+            <div className="bg-ink text-white text-sm font-medium px-4 py-2 rounded-xl shadow-2xl border border-white/10 flex items-center gap-4 max-w-[90vw]">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-white/40 text-xs shrink-0">L:</span>
+                <span className="break-words truncate">{leftLayer?.name || '—'}</span>
+              </div>
+              <span className="text-white/20 shrink-0">|</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-white/40 text-xs shrink-0">R:</span>
+                <span className="break-words truncate">{rightLayer?.name || '—'}</span>
+              </div>
+              <button onClick={exitCompare} className="bg-white/10 text-white px-2 py-0.5 rounded text-xs font-semibold hover:bg-white/20 transition shrink-0 ml-2">
+                Exit
+              </button>
             </div>
-            <span className="text-white/20 shrink-0">|</span>
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="text-white/40 text-xs shrink-0">D:</span>
-              <span className="break-words truncate">{rightLayer?.name || '—'}</span>
-            </div>
-            <button onClick={exitCompare} className="bg-white/10 text-white px-2 py-0.5 rounded text-xs font-semibold hover:bg-white/20 transition shrink-0 ml-2">
-              Exit
-            </button>
+
+            {/* Extent selector */}
+            <select
+                value={compareSelectedCountry ?? ''}
+                onChange={e => handleCompareClipSelect(e.target.value === '' ? null : e.target.value)}
+                className="bg-ink text-white text-[12px] font-medium rounded-lg px-3 py-1.5 border border-white/10 shadow-xl focus:outline-none focus:ring-2 focus:ring-umbrella-accent/40 cursor-pointer appearance-none"
+                style={{
+                  backgroundImage: "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff80' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
+                  backgroundRepeat: 'no-repeat',
+                  backgroundPosition: 'right 0.6rem center',
+                  backgroundSize: '0.9rem',
+                  paddingRight: '2rem',
+                }}
+              >
+                <option value="" className="bg-ink text-white">Libya (total)</option>
+                {compareClips.map(clip => (
+                  <option key={clip.country} value={clip.country} className="bg-ink text-white">{clip.country}</option>
+                ))}
+              </select>
           </div>
         )}
 
         {/* Compare legends */}
         {isCompareMode && leftLegend && leftLegend.length > 0 && (
-          <div className="absolute bottom-6 left-80 z-[998] bg-ink rounded-lg shadow-xl p-3 min-w-[160px]">
+          <div className="absolute bottom-6 left-4 z-[998] bg-ink rounded-lg shadow-xl p-3 min-w-[160px]">
             <p className="text-[8px] font-bold uppercase tracking-[0.15em] text-white/40 mb-2">Legend L</p>
             <div className="space-y-1">
               {leftLegend.map((item, i) => (
@@ -923,7 +1043,8 @@ export default function Geoportail() {
           </div>
         )}
 
-        {/* ─── Floating Sidebar ─── */}
+        {/* ─── Floating Sidebar (hidden in compare mode) ─── */}
+        {!isCompareMode && (
         <div className="absolute top-20 left-4 z-[999]">
           <div className="h-[calc(100vh-6rem)] w-72 bg-ink rounded-2xl shadow-2xl border border-white/10 flex flex-col overflow-hidden transition-all duration-300">
             {/* Header */}
@@ -987,6 +1108,8 @@ export default function Geoportail() {
             </div>
           </div>
         </div>
+        )}
+
       </div>
     </div>
   );
