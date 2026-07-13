@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronDown, ChevronRight, Map, Satellite, PenTool, X, BarChart3, Loader2, Globe2, Download, FileDown, Image as ImageIcon } from 'lucide-react';
+import { ChevronDown, ChevronRight, Map, Satellite, X, BarChart3, Loader2, Globe2, Download, FileDown, Image as ImageIcon } from 'lucide-react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import 'leaflet-draw/dist/leaflet.draw.css';
-import 'leaflet-draw';
 import 'leaflet-side-by-side';
 import leafletImage from 'leaflet-image';
 import Navbar from '@/components/Navbar';
@@ -84,20 +82,21 @@ export default function Geoportail() {
   const baseLayerRef = useRef<L.TileLayer | null>(null);
   const activeWmsRef = useRef<L.TileLayer.WMS | null>(null);
   const activeLayerRef = useRef<LayerDef | null>(null);
-  const drawnItemsRef = useRef<L.FeatureGroup | null>(null);
-  const selectedClipRef = useRef<string | null>(null); // mirror of selectedClip for use in draw handler
+  const selectedClipRef = useRef<string | null>(null);
+  const libyaBorderRef = useRef<L.GeoJSON | null>(null);
+  const cityBorderRef = useRef<L.GeoJSON | null>(null);
   const compareLeftLayerRef = useRef<L.TileLayer.WMS | null>(null);
   const compareRightLayerRef = useRef<L.TileLayer.WMS | null>(null);
   const compareControlRef = useRef<L.Control.SideBySide | null>(null);
 
   const [baseMap, setBaseMap] = useState<BaseMap>('satellite');
   const [activeLayerId, setActiveLayerId] = useState<number | null>(null);
-  const [layerOpacity, setLayerOpacity] = useState(1);
+
   const [openGroups, setOpenGroups] = useState<Record<number, boolean>>({});
   const [groups, setGroups] = useState<LayerGroup[]>([]);
   const [ungroupedLayers, setUngroupedLayers] = useState<LayerDef[]>([]);
   const [layersLoading, setLayersLoading] = useState(true);
-  const [isDrawing, setIsDrawing] = useState(false);
+
   const [statsResult, setStatsResult] = useState<StatsResult | null>(null);
   const [statsLoading, setStatsLoading] = useState(false);
   const [statsError, setStatsError] = useState('');
@@ -136,7 +135,7 @@ export default function Geoportail() {
   const leftLegend = leftLayer?.legend || leftLayer?.group_legend || null;
   const rightLegend = rightLayer?.legend || rightLayer?.group_legend || null;
 
-  // Keep selectedClipRef in sync with selectedClip state (for use in draw handler)
+  // Keep selectedClipRef in sync with selectedClip state
   useEffect(() => {
     selectedClipRef.current = selectedClip;
   }, [selectedClip]);
@@ -209,12 +208,17 @@ export default function Geoportail() {
       BASE_MAPS.satellite.opts
     ).addTo(map);
 
-    // Initialize drawn items layer
-    const drawnItems = new L.FeatureGroup();
-    drawnItems.addTo(map);
-    drawnItemsRef.current = drawnItems;
-
     mapRef.current = map;
+
+    // Load Libya border by default
+    api.get('/clip/geojson/Libya.geojson')
+      .then(res => {
+        const border = L.geoJSON(res.data, {
+          style: { color: '#3B82F6', weight: 3, fillOpacity: 0 },
+        }).addTo(map);
+        libyaBorderRef.current = border;
+      })
+      .catch(() => {});
 
     return () => {
       map.remove();
@@ -233,16 +237,7 @@ export default function Geoportail() {
     baseLayerRef.current.bringToBack();
   }, [baseMap]);
 
-  /* Cancel any active drawing */
-  const cancelDrawing = useCallback(() => {
-    if (!mapRef.current) return;
-    const drawControl = (mapRef.current as any)._drawControlRef;
-    if (drawControl) {
-      try { mapRef.current.removeControl(drawControl); } catch {}
-      delete (mapRef.current as any)._drawControlRef;
-    }
-    setIsDrawing(false);
-  }, []);
+
 
   /* Exit compare mode */
   const exitCompare = useCallback(() => {
@@ -281,8 +276,6 @@ export default function Geoportail() {
     setSelectedClip(null);
     setStatsResult(null);
     setStatsError('');
-    drawnItemsRef.current?.clearLayers();
-    cancelDrawing();
 
     // Remove any existing compare layers
     if (compareLeftLayerRef.current) mapRef.current.removeLayer(compareLeftLayerRef.current);
@@ -309,12 +302,10 @@ export default function Geoportail() {
 
     setIsCompareMode(true);
     setShowComparePicker(false);
-  }, [leftLayerId, rightLayerId, groups, ungroupedLayers, cancelDrawing]);
+  }, [leftLayerId, rightLayerId, groups, ungroupedLayers]);
 
   /* Select a layer */
   const selectLayer = useCallback((layer: LayerDef) => {
-    // Cancel any active drawing when switching layers
-    cancelDrawing();
     // Exit compare mode if active
     if (isCompareMode) exitCompare();
 
@@ -345,13 +336,12 @@ export default function Geoportail() {
       format: 'image/png',
       transparent: true,
       crossOrigin: 'anonymous',
-      opacity: layerOpacity,
     });
     if (mapRef.current) wms.addTo(mapRef.current);
     activeWmsRef.current = wms;
     activeLayerRef.current = layer;
     setActiveLayerId(layer.id);
-  }, [layerOpacity, cancelDrawing, isCompareMode, exitCompare]);
+  }, [isCompareMode, exitCompare]);
 
   /* Fetch clipped layers for the active source layer */
   useEffect(() => {
@@ -396,139 +386,107 @@ export default function Geoportail() {
       format: 'image/png',
       transparent: true,
       crossOrigin: 'anonymous',
-      opacity: layerOpacity,
     });
     wms.addTo(map);
     activeWmsRef.current = wms;
     setSelectedClip(clipName);
 
-    // Auto-zoom to city bbox when a clip is selected (NOT on reset)
+    // Remove previous borders
+    if (cityBorderRef.current) {
+      map.removeLayer(cityBorderRef.current);
+      cityBorderRef.current = null;
+    }
+    if (libyaBorderRef.current) {
+      map.removeLayer(libyaBorderRef.current);
+      libyaBorderRef.current = null;
+    }
+
     if (clipName) {
+      // Show city border
       const clip = clips.find(c => c.clippedLayerName === clipName);
       if (clip?.bbox) {
         const [west, south, east, north] = clip.bbox;
-        // Leaflet fitBounds expects [[south, west], [north, east]]
         map.fitBounds([[south, west], [north, east]], { padding: [30, 30] });
       }
+      if (clip) {
+        api.get(`/clip/geojson/${clip.country}.geojson`)
+          .then(res => {
+            const border = L.geoJSON(res.data, {
+              style: { color: '#3B82F6', weight: 2.5, fillOpacity: 0 },
+            }).addTo(map);
+            cityBorderRef.current = border;
+          })
+          .catch(() => {});
+      }
+    } else {
+      // Show Libya border
+      api.get('/clip/geojson/Libya.geojson')
+        .then(res => {
+          const border = L.geoJSON(res.data, {
+            style: { color: '#3B82F6', weight: 3, fillOpacity: 0 },
+          }).addTo(map);
+          libyaBorderRef.current = border;
+        })
+        .catch(() => {});
     }
 
-    // Clear any previous stats when switching extent
-    drawnItemsRef.current?.clearLayers();
+    // Clear previous stats
     setStatsResult(null);
     setStatsError('');
-  }, [layerOpacity, clips]);
+  }, [clips]);
 
-  /* Change opacity */
-  const changeOpacity = useCallback((value: number) => {
-    setLayerOpacity(value);
-    if (activeWmsRef.current) activeWmsRef.current.setOpacity(value);
-  }, []);
+  /* Auto-compute stats when layer + extent are selected */
+  const computeAutoStats = useCallback(async (layer: LayerDef, clipName: string | null) => {
+    if (!layer.hasStats) return;
+
+    const geojsonFile = clipName
+      ? clips.find(c => c.clippedLayerName === clipName)?.country
+      : 'Libya';
+    if (!geojsonFile) return;
+
+    setStatsLoading(true);
+    setStatsError('');
+    setStatsResult(null);
+
+    try {
+      // Fetch the boundary GeoJSON
+      const geoRes = await api.get(`/clip/geojson/${geojsonFile}.geojson`);
+      const polygon = geoRes.data.type === 'Feature'
+        ? geoRes.data.geometry
+        : geoRes.data;
+
+      const response = await api.post('/clip/stats', {
+        layer_name: layer.geoserver_name,
+        polygon,
+        clippedLayerName: clipName ?? undefined,
+      });
+      setStatsResult(response.data);
+    } catch (err: any) {
+      setStatsError(err.response?.data?.error || 'Error computing statistics');
+    } finally {
+      setStatsLoading(false);
+    }
+  }, [clips]);
+
+  // Trigger auto-stats when active layer or clip changes
+  useEffect(() => {
+    const layer = activeLayerRef.current;
+    if (!layer) {
+      setStatsResult(null);
+      setStatsError('');
+      return;
+    }
+    // Use a small delay to let clips load before computing for "Libya (total)"
+    const timer = setTimeout(() => {
+      computeAutoStats(layer, selectedClipRef.current);
+    }, selectedClipRef.current ? 0 : 300);
+    return () => clearTimeout(timer);
+  }, [activeLayerId, selectedClip, computeAutoStats]);
 
   /* Toggle group accordion */
   const toggleGroup = (groupId: number) => {
     setOpenGroups(prev => ({ ...prev, [groupId]: !prev[groupId] }));
   };
-
-  /* ─── Draw polygon & compute stats ─── */
-  const startDrawing = useCallback(() => {
-    if (!mapRef.current || !drawnItemsRef.current) return;
-
-    // Clear previous drawings
-    drawnItemsRef.current.clearLayers();
-    setStatsResult(null);
-    setStatsError('');
-    setIsDrawing(true);
-
-    // Remove existing draw control if any
-    const existingControl = (mapRef.current as any)._drawControlRef;
-    if (existingControl) {
-      try { mapRef.current.removeControl(existingControl); } catch {}
-    }
-
-    const drawControl = new (L as any).Control.Draw({
-      position: 'topright',
-      draw: {
-        polygon: {
-          shapeOptions: { color: '#2D6A4F', weight: 2, fillOpacity: 0.1 },
-          showArea: true,
-        },
-        polyline: false,
-        rectangle: false,
-        circle: false,
-        marker: false,
-        circlemarker: false,
-      },
-      edit: {
-        featureGroup: drawnItemsRef.current,
-      },
-    });
-
-    mapRef.current.addControl(drawControl);
-    (mapRef.current as any)._drawControlRef = drawControl;
-
-    // Auto-trigger polygon draw tool
-    const polygonBtn = document.querySelector('.leaflet-draw-draw-polygon') as HTMLElement;
-    if (polygonBtn) polygonBtn.click();
-  }, []);
-
-  /* Listen for draw:complete */
-  useEffect(() => {
-    if (!mapRef.current) return;
-
-    const handleDrawCreated = async (e: any) => {
-      const layer = e.layer;
-      drawnItemsRef.current?.addLayer(layer);
-      setIsDrawing(false);
-
-      // Remove the draw control toolbar after completing
-      const drawControl = (mapRef.current as any)?._drawControlRef;
-      if (drawControl) {
-        try { mapRef.current?.removeControl(drawControl); } catch {}
-        if (mapRef.current) delete (mapRef.current as any)._drawControlRef;
-      }
-
-      const activeL = activeLayerRef.current;
-      if (!activeL || !activeL.hasStats) {
-        setStatsError('Select a layer with available statistics to compute stats.');
-        return;
-      }
-
-      // Get polygon GeoJSON
-      const geojson = layer.toGeoJSON();
-      const polygon = geojson.geometry;
-
-      setStatsLoading(true);
-      setStatsError('');
-      setStatsResult(null);
-
-      try {
-        const response = await api.post('/clip/stats', {
-          layer_name: activeL.geoserver_name,
-          polygon,
-          // If a clipped city is currently displayed, compute stats on the clipped tiff.
-          clippedLayerName: selectedClipRef.current ?? undefined,
-        });
-        setStatsResult(response.data);
-      } catch (err: any) {
-        setStatsError(err.response?.data?.error || 'Error computing statistics');
-      } finally {
-        setStatsLoading(false);
-      }
-    };
-
-    mapRef.current.on(L.Draw.Event.CREATED, handleDrawCreated);
-
-    return () => {
-      mapRef.current?.off(L.Draw.Event.CREATED, handleDrawCreated);
-    };
-  }, []);
-
-  /* Clear stats & polygon */
-  const clearStats = useCallback(() => {
-    drawnItemsRef.current?.clearLayers();
-    setStatsResult(null);
-    setStatsError('');
-  }, []);
 
   /* Close export menu on outside click */
   useEffect(() => {
@@ -669,7 +627,7 @@ export default function Geoportail() {
                       paddingRight: '2rem',
                     }}
                   >
-                    <option value="" className="bg-ink text-white">Libye (total)</option>
+                    <option value="" className="bg-ink text-white">Libya (total)</option>
                     {clips.map(clip => (
                       <option key={clip.clippedLayerName} value={clip.clippedLayerName} className="bg-ink text-white">
                         {clip.country}
@@ -694,7 +652,7 @@ export default function Geoportail() {
               <h3 className="text-sm font-semibold text-umbrella-text flex items-center gap-2">
                 <BarChart3 size={16} className="text-umbrella-accent" /> Statistics
               </h3>
-              <button onClick={clearStats} className="p-1 hover:bg-gray-200 rounded transition">
+              <button onClick={() => { setStatsResult(null); setStatsError(''); }} className="p-1 hover:bg-gray-200 rounded transition">
                 <X size={14} className="text-umbrella-text-secondary" />
               </button>
             </div>
@@ -745,7 +703,7 @@ export default function Geoportail() {
 
         {/* ─── Compare + Export buttons (top center) ─── */}
         <div className="absolute top-20 left-1/2 -translate-x-1/2 z-[997] flex items-center gap-2">
-          {!isCompareMode && !isDrawing && (
+          {!isCompareMode && (
             <button
               onClick={() => setShowComparePicker(true)}
               className="bg-ink hover:bg-ink/90 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-2xl border border-white/10 flex items-center gap-2 transition"
@@ -926,23 +884,6 @@ export default function Geoportail() {
               </div>
             </div>
 
-            {/* Draw tool */}
-            {activeLayerId && activeLayer?.hasStats && (
-              <div className="px-5 py-3 border-b border-white/10">
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/30 mb-2">Statistics</p>
-                {isDrawing ? (
-                  <div className="flex gap-2">
-                    <p className="text-[11px] text-umbrella-accent-light flex-1">Draw a polygon on the map…</p>
-                    <button onClick={cancelDrawing} className="px-3 py-1.5 rounded text-[11px] font-semibold bg-red-500/20 text-red-400 hover:bg-red-500/30 transition">Cancel</button>
-                  </div>
-                ) : (
-                  <button onClick={startDrawing} className="flex items-center gap-2 px-3 py-2 rounded text-[11px] font-semibold bg-umbrella-accent/20 text-umbrella-accent-light hover:bg-umbrella-accent/30 transition w-full">
-                    <PenTool size={13} /> Draw a calculation zone
-                  </button>
-                )}
-              </div>
-            )}
-
             {/* Layer groups */}
             <div className="flex-1 overflow-y-auto px-4 py-3 geo-sidebar-scroll">
               {layersLoading ? (
@@ -973,17 +914,6 @@ export default function Geoportail() {
                 </>
               )}
             </div>
-
-            {/* Opacity slider */}
-            {activeLayerId && (
-              <div className="px-5 py-3 border-t border-white/10 bg-white/5">
-                <div className="flex items-center gap-3">
-                  <span className="text-[9px] text-white/40 font-semibold uppercase tracking-widest">Opacity</span>
-                  <input type="range" min={0} max={1} step={0.05} value={layerOpacity} onChange={e => changeOpacity(parseFloat(e.target.value))} className="flex-1 h-1 appearance-none bg-white/10 rounded-full cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-umbrella-accent [&::-webkit-slider-thumb]:shadow-sm [&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-umbrella-accent [&::-moz-range-thumb]:border-0" />
-                  <span className="text-[10px] text-white/50 font-mono w-8 text-right">{Math.round(layerOpacity * 100)}%</span>
-                </div>
-              </div>
-            )}
 
             {/* Footer info */}
             <div className="px-5 py-3 border-t border-white/10">

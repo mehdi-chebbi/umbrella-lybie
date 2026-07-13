@@ -303,6 +303,25 @@ def count_geojson_vertices(geojson: dict) -> int:
     return total
 
 
+def calculate_overview_levels(width: int, height: int, min_size: int = 256) -> list[int]:
+    """
+    Calculate appropriate overview levels for a raster of given dimensions.
+    Generates powers of 2 until the smallest overview dimension is <= min_size.
+
+    Example: 14977x26335 -> [2, 4, 8, 16, 32, 64, 128]
+    """
+    levels = []
+    factor = 2
+    while True:
+        ov_w = width // factor
+        ov_h = height // factor
+        if ov_w < min_size or ov_h < min_size:
+            break
+        levels.append(factor)
+        factor *= 2
+    return levels
+
+
 def calculate_raster_stats(raster_path: str, polygon_geojson: dict) -> dict:
     """
     Calculate pixel statistics for a raster clipped to a polygon.
@@ -473,36 +492,105 @@ def calculate_raster_stats(raster_path: str, polygon_geojson: dict) -> dict:
 
 def run_gdalwarp(geojson_path: str, raster_path: str, output_path: str, num_threads: int = None) -> bool:
     """
-    Run gdalwarp to clip raster to GeoJSON boundary with multi-threading optimization
+    Run a 3-step pipeline to produce a proper COG with baked-in overviews:
+      1. gdalwarp  -> intermediate GeoTIFF (tiled + LZW, no overviews yet)
+      2. gdaladdo  -> build overviews on the intermediate file (average resampling)
+      3. gdal_translate -> convert to final COG with COPY_SRC_OVERVIEWS=YES
+
+    This guarantees overviews are correct for the clipped extent and instantly
+    available to map viewers at all zoom levels.
     """
     import os
 
     # Use provided thread count or all available CPU cores
     num_threads = num_threads or (os.cpu_count() or 4)
-
-    cmd = [
-        "gdalwarp",
-        "-cutline", geojson_path,
-        "-crop_to_cutline",
-        "-of", "COG",
-        "-ot", "Byte",
-        "-r", "near",
-        "-dstnodata", "255",
-        "-multi",  # Enable multi-threading
-        "-wo", f"NUM_THREADS={num_threads}",  # Use all CPU cores
-        raster_path,
-        output_path
-    ]
-
-    logger.info(f"Running GDAL warp with {num_threads} threads: {' '.join(cmd)}")
+    tmp_path = output_path.replace(".tif", "_tmp.tif")
 
     try:
-        result = run(cmd, capture_output=True, text=True, check=True)
-        logger.info(f"GDAL warp completed successfully: {output_path}")
+        # ------------------------------------------------------------------
+        # Step 1: Warp + clip to intermediate GeoTIFF
+        # ------------------------------------------------------------------
+        cmd_warp = [
+            "gdalwarp",
+            "-cutline", geojson_path,
+            "-crop_to_cutline",
+            "-of", "GTiff",
+            "-co", "TILED=YES",
+            "-co", "BLOCKXSIZE=512",
+            "-co", "BLOCKYSIZE=512",
+            "-co", "COMPRESS=LZW",
+            "-co", f"NUM_THREADS={num_threads}",
+            "-ot", "Byte",
+            "-r", "near",
+            "-dstnodata", "255",
+            "-multi",
+            "-wo", f"NUM_THREADS={num_threads}",
+            raster_path,
+            tmp_path,
+        ]
+        logger.info(f"[COG Pipeline] Step 1/3 - Warping to tmp GeoTIFF: {tmp_path}")
+        result = run(cmd_warp, capture_output=True, text=True, check=True)
+        if result.stderr:
+            logger.debug(f"gdalwarp stderr: {result.stderr}")
+
+        # ------------------------------------------------------------------
+        # Step 2: Build overviews sized to the clipped raster dimensions
+        # ------------------------------------------------------------------
+        # Read the tmp file dimensions to compute appropriate overview levels
+        with rasterio.open(tmp_path) as _ds:
+            width, height = _ds.width, _ds.height
+
+        overview_levels = calculate_overview_levels(width, height, min_size=256)
+        logger.info(
+            f"[COG Pipeline] Step 2/3 - Building overviews for {width}x{height}: "
+            f"levels={overview_levels}"
+        )
+
+        if overview_levels:
+            cmd_addo = [
+                "gdaladdo",
+                "-r", "average",
+                "--config", "COMPRESS_OVERVIEW", "LZW",
+                "--config", "USE_RRD", "NO",
+                tmp_path,
+            ] + [str(l) for l in overview_levels]
+            result = run(cmd_addo, capture_output=True, text=True, check=True)
+            if result.stderr:
+                logger.debug(f"gdaladdo stderr: {result.stderr}")
+        else:
+            logger.info("[COG Pipeline] Raster too small for overviews, skipping gdaladdo")
+
+        # ------------------------------------------------------------------
+        # Step 3: Convert to final COG with overviews baked in
+        # ------------------------------------------------------------------
+        cmd_cog = [
+            "gdal_translate",
+            "-of", "COG",
+            "-co", "COMPRESS=LZW",
+            "-co", "BLOCKSIZE=512",
+            "-co", "RESAMPLING=AVERAGE",
+            "-co", f"NUM_THREADS={num_threads}",
+            "-co", "COPY_SRC_OVERVIEWS=YES",
+            tmp_path,
+            output_path,
+        ]
+        logger.info(f"[COG Pipeline] Step 3/3 - Converting to final COG: {output_path}")
+        result = run(cmd_cog, capture_output=True, text=True, check=True)
+        if result.stderr:
+            logger.debug(f"gdal_translate stderr: {result.stderr}")
+
+        logger.info(f"[COG Pipeline] Done: {output_path} ({width}x{height}, overviews: {overview_levels})")
+
         return True
+
     except CalledProcessError as e:
-        logger.error(f"GDAL warp failed: {e.stderr}")
+        logger.error(f"[COG Pipeline] GDAL command failed: {e.stderr}")
         raise RuntimeError(f"GDAL clipping failed: {e.stderr}")
+    finally:
+        # Always clean up the intermediate file
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+            logger.debug(f"[COG Pipeline] Cleaned up tmp file: {tmp_path}")
 
 
 def publish_to_geoserver(
@@ -620,7 +708,7 @@ async def perform_clip(
     country_name: str,
 ) -> dict:
     """
-    Core clip operation: validate → gdalwarp → publish → style
+    Core clip operation: validate → gdalwarp pipeline → publish → style
     Returns dict with: clipped_layer_name, output_tif_path, file_size_bytes
 
     Raises RuntimeError on failure.
@@ -647,7 +735,7 @@ async def perform_clip(
 
     logger.info(f"Output layer name: {workspace}:{output_layer_id}")
 
-    # 3. Run GDAL warp (in thread pool to avoid blocking the event loop)
+    # 3. Run GDAL 3-step pipeline (in thread pool to avoid blocking the event loop)
     cpu_count = os.cpu_count() or 4
     threads_per_clip = max(2, cpu_count // 3)
     gdal_start = time.time()
@@ -659,7 +747,7 @@ async def perform_clip(
         num_threads=threads_per_clip
     )
     gdal_time = time.time() - gdal_start
-    logger.info(f"GDAL warp took {gdal_time:.2f} seconds")
+    logger.info(f"GDAL pipeline took {gdal_time:.2f} seconds")
 
     # 4. Publish to GeoServer (in thread pool — requests is blocking)
     publish_start = time.time()

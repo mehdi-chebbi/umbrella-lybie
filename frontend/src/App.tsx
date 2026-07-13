@@ -57,9 +57,15 @@ function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
-    <ChatAgent />
+    <ChatAgentHidden />
     </>
   );
+}
+
+function ChatAgentHidden() {
+  const { pathname } = useLocation();
+  if (pathname === '/geoportail') return null;
+  return <ChatAgent />;
 }
 
 export default App;

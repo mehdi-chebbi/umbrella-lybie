@@ -1088,4 +1088,30 @@ router.delete('/batch-delete', authMiddleware, adminOnly, async (req: Request, r
   }
 });
 
+// ─── GeoJSON Boundary Files Endpoint ──────────────────────────────────────
+// Serve GeoJSON boundary files from the geojson/ directory
+const GEOJSON_DIR = path.resolve(process.cwd(), 'geojson');
+
+router.get('/geojson/:filename', (req: Request, res: Response): void => {
+  const { filename } = req.params;
+
+  // Prevent directory traversal
+  const safeName = path.basename(filename as string);
+  if (!safeName.endsWith('.geojson')) {
+    res.status(400).json({ error: 'Invalid filename' });
+    return;
+  }
+
+  const filePath = path.join(GEOJSON_DIR, safeName);
+
+  if (!fs.existsSync(filePath)) {
+    res.status(404).json({ error: 'GeoJSON file not found' });
+    return;
+  }
+
+  res.setHeader('Content-Type', 'application/geo+json');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  fs.createReadStream(filePath).pipe(res);
+});
+
 export default router;
