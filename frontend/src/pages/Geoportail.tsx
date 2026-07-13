@@ -83,6 +83,7 @@ export default function Geoportail() {
   const activeWmsRef = useRef<L.TileLayer.WMS | null>(null);
   const activeLayerRef = useRef<LayerDef | null>(null);
   const selectedClipRef = useRef<string | null>(null);
+  const selectedCityRef = useRef<string | null>(null); // city name, persists across layer switches
   const libyaBorderRef = useRef<L.GeoJSON | null>(null);
   const cityBorderRef = useRef<L.GeoJSON | null>(null);
   const compareLeftLayerRef = useRef<L.TileLayer.WMS | null>(null);
@@ -327,21 +328,30 @@ export default function Geoportail() {
       mapRef.current.removeLayer(activeWmsRef.current);
     }
 
-    // Reset clip selection on layer switch (new layer may not have this city clipped).
-    // Zoom is intentionally NOT changed per requirement.
+    // Remember which city was selected so we can auto-clip for the new layer
+    const currentClip = clips.find(c => c.clippedLayerName === selectedClip);
+    selectedCityRef.current = currentClip?.country ?? null;
+
     setSelectedClip(null);
 
-    const wms = L.tileLayer.wms(layer.wmsUrl, {
-      layers: layer.layerName,
-      format: 'image/png',
-      transparent: true,
-      crossOrigin: 'anonymous',
-    });
-    if (mapRef.current) wms.addTo(mapRef.current);
-    activeWmsRef.current = wms;
+    // If a city was selected, skip creating the full WMS here —
+    // the auto-clip useEffect will create the clipped WMS once clips load.
+    // This avoids a flash of the full Libya layer.
+    if (!selectedCityRef.current) {
+      const wms = L.tileLayer.wms(layer.wmsUrl, {
+        layers: layer.layerName,
+        format: 'image/png',
+        transparent: true,
+        crossOrigin: 'anonymous',
+      });
+      if (mapRef.current) wms.addTo(mapRef.current);
+      activeWmsRef.current = wms;
+    } else {
+      activeWmsRef.current = null; // will be set by auto-clip
+    }
     activeLayerRef.current = layer;
     setActiveLayerId(layer.id);
-  }, [isCompareMode, exitCompare]);
+  }, [isCompareMode, exitCompare, clips, selectedClip]);
 
   /* Fetch clipped layers for the active source layer */
   useEffect(() => {
@@ -355,7 +365,56 @@ export default function Geoportail() {
     api.get(`/clip/layer/${activeLayerId}/clips`)
       .then(res => {
         if (cancelled) return;
-        setClips(res.data.clips || []);
+        const newClips = res.data.clips || [];
+        setClips(newClips);
+
+        // Auto-clip: if a city was selected for the previous layer,
+        // try to apply the same city for the new layer (without zooming)
+        if (selectedCityRef.current && mapRef.current && activeLayerRef.current) {
+          const match = newClips.find(c => c.country === selectedCityRef.current);
+          if (match) {
+            const layer = activeLayerRef.current;
+            const map = mapRef.current;
+
+            // Swap WMS to clipped version
+            if (activeWmsRef.current) map.removeLayer(activeWmsRef.current);
+            const wms = L.tileLayer.wms(layer.wmsUrl, {
+              layers: match.clippedLayerName,
+              format: 'image/png',
+              transparent: true,
+              crossOrigin: 'anonymous',
+            });
+            wms.addTo(map);
+            activeWmsRef.current = wms;
+            setSelectedClip(match.clippedLayerName);
+            selectedClipRef.current = match.clippedLayerName;
+
+            // Show city border
+            if (cityBorderRef.current) { map.removeLayer(cityBorderRef.current); cityBorderRef.current = null; }
+            if (libyaBorderRef.current) { map.removeLayer(libyaBorderRef.current); libyaBorderRef.current = null; }
+            api.get(`/clip/geojson/${match.country}.geojson`)
+              .then(r => {
+                if (cancelled) return;
+                const border = L.geoJSON(r.data, { style: { color: '#3B82F6', weight: 2.5, fillOpacity: 0 } }).addTo(map);
+                cityBorderRef.current = border;
+              })
+              .catch(() => {});
+
+            // Fetch stats for new layer + same city
+            if (layer.hasStats) {
+              setStatsLoading(true);
+              setStatsError('');
+              setStatsResult(null);
+              api.get(`/stats/country/${match.country}.geojson/layer/${layer.id}`)
+                .then(r => setStatsResult(r.data))
+                .catch((err: any) => {
+                  if (err.response?.status === 404) { setStatsResult(null); setStatsError(''); }
+                  else { setStatsError(err.response?.data?.error || 'Erreur'); }
+                })
+                .finally(() => setStatsLoading(false));
+            }
+          }
+        }
       })
       .catch(() => {
         if (cancelled) return;
@@ -390,6 +449,14 @@ export default function Geoportail() {
     wms.addTo(map);
     activeWmsRef.current = wms;
     setSelectedClip(clipName);
+
+    // Update city ref: track for auto-clip on layer switch, clear if full extent
+    if (clipName) {
+      const clip = clips.find(c => c.clippedLayerName === clipName);
+      selectedCityRef.current = clip?.country ?? null;
+    } else {
+      selectedCityRef.current = null;
+    }
 
     // Remove previous borders
     if (cityBorderRef.current) {
@@ -435,7 +502,7 @@ export default function Geoportail() {
     setStatsError('');
   }, [clips]);
 
-  /* Auto-compute stats when layer + extent are selected */
+  /* Fetch pre-calculated stats from DB when layer + extent are selected */
   const computeAutoStats = useCallback(async (layer: LayerDef, clipName: string | null) => {
     if (!layer.hasStats) return;
 
@@ -449,20 +516,16 @@ export default function Geoportail() {
     setStatsResult(null);
 
     try {
-      // Fetch the boundary GeoJSON
-      const geoRes = await api.get(`/clip/geojson/${geojsonFile}.geojson`);
-      const polygon = geoRes.data.type === 'Feature'
-        ? geoRes.data.geometry
-        : geoRes.data;
-
-      const response = await api.post('/clip/stats', {
-        layer_name: layer.geoserver_name,
-        polygon,
-        clippedLayerName: clipName ?? undefined,
-      });
+      const response = await api.get(`/stats/country/${geojsonFile}.geojson/layer/${layer.id}`);
       setStatsResult(response.data);
     } catch (err: any) {
-      setStatsError(err.response?.data?.error || 'Error computing statistics');
+      // 404 = stats not pre-calculated yet, silently hide
+      if (err.response?.status === 404) {
+        setStatsResult(null);
+        setStatsError('');
+      } else {
+        setStatsError(err.response?.data?.error || 'Erreur lors du chargement des statistiques');
+      }
     } finally {
       setStatsLoading(false);
     }

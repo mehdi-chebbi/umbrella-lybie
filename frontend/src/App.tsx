@@ -15,6 +15,7 @@ import AdminDashboard from './pages/admin/Dashboard';
 import AdminUsers from './pages/admin/Users';
 import AdminLayers from './pages/admin/Layers';
 import AdminClips from './pages/admin/Clips';
+import AdminStats from './pages/admin/Stats';
 import ProtectedRoute from './components/ProtectedRoute';
 import ChatAgent from './components/ChatAgent';
 
@@ -54,6 +55,7 @@ function App() {
         <Route path="utilisateurs" element={<AdminUsers />} />
         <Route path="couches" element={<AdminLayers />} />
         <Route path="decoupages" element={<AdminClips />} />
+        <Route path="statistiques" element={<AdminStats />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
